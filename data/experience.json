@@ -1,0 +1,58 @@
+[
+  {
+    "role": "Teaching Assistant \u2014 AI & ML",
+    "organization": "Vishlesan i-Hub, IIT Patna",
+    "period": "Aug 2025 \u2013 Present",
+    "description": "Support teaching and learner enablement for AI and machine learning coursework, helping bridge theory and implementation.",
+    "tags": [
+      "AI",
+      "Machine Learning",
+      "Teaching"
+    ]
+  },
+  {
+    "role": "Teaching Assistant",
+    "organization": "NPTEL",
+    "period": "2022 \u2013 2025",
+    "description": "Teaching assistance across multiple NPTEL offerings, including Deep Learning, The Joy of Computing using Python and Discrete Mathematics.",
+    "tags": [
+      "NPTEL",
+      "Deep Learning",
+      "Python",
+      "Mathematics"
+    ]
+  },
+  {
+    "role": "Teaching Assistant \u2014 Machine Learning",
+    "organization": "Department of Computer Science, IIT Ropar",
+    "period": "Aug 2024",
+    "description": "Supported CS503 Machine Learning through learner assistance, technical guidance and academic support.",
+    "tags": [
+      "Machine Learning",
+      "IIT Ropar",
+      "Teaching"
+    ]
+  },
+  {
+    "role": "Head TA \u2014 Joy of Programming",
+    "organization": "JK Lakshmipat University, Jaipur",
+    "period": "Sep 2024",
+    "description": "Led teaching-assistance activities for programming-focused learning, coordination and learner support.",
+    "tags": [
+      "Python",
+      "Programming",
+      "Leadership"
+    ]
+  },
+  {
+    "role": "Teaching Assistant \u2014 C Programming Lab",
+    "organization": "IIT Madras \u2014 BS Electronic Systems",
+    "period": "Dec 2023",
+    "description": "Supported lab sessions and students learning introductory C programming.",
+    "tags": [
+      "C",
+      "Programming",
+      "Labs"
+    ]
+  }
+]

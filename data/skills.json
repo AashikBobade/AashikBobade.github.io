@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Programming & Data",
+    "icon": "bi-code-slash",
+    "skills": [
+      "Python",
+      "SQL",
+      "C/C++",
+      "Java",
+      "Shell",
+      "NumPy",
+      "Pandas",
+      "SciPy"
+    ]
+  },
+  {
+    "name": "Machine Learning",
+    "icon": "bi-graph-up-arrow",
+    "skills": [
+      "Scikit-learn",
+      "XGBoost",
+      "Feature Engineering",
+      "Model Evaluation",
+      "Fairlearn"
+    ]
+  },
+  {
+    "name": "Deep Learning & GenAI",
+    "icon": "bi-stars",
+    "skills": [
+      "PyTorch",
+      "TensorFlow",
+      "Transformers",
+      "Hugging Face",
+      "PEFT",
+      "QLoRA",
+      "LoRA",
+      "LLMs",
+      "RAG"
+    ]
+  },
+  {
+    "name": "MLOps & Cloud",
+    "icon": "bi-cloud-check",
+    "skills": [
+      "Git",
+      "Docker",
+      "GCP",
+      "MLflow",
+      "DVC",
+      "Kubernetes",
+      "GKE",
+      "GitHub Actions",
+      "Celery"
+    ]
+  },
+  {
+    "name": "Web & Databases",
+    "icon": "bi-window-stack",
+    "skills": [
+      "Flask",
+      "FastAPI",
+      "Django",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "PostgreSQL",
+      "SQLite",
+      "SQLAlchemy"
+    ]
+  },
+  {
+    "name": "Specialized",
+    "icon": "bi-diagram-3",
+    "skills": [
+      "NetworkX",
+      "Reinforcement Learning",
+      "Computer Vision",
+      "Data Visualization",
+      "Plotly",
+      "Matplotlib"
+    ]
+  }
+]

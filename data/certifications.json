@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Deep Learning",
+    "provider": "NPTEL",
+    "year": 2025,
+    "category": "Deep Learning",
+    "description": "Replace this starter record with your actual certificate metadata and file.",
+    "certificate": "assets/documents/certificates/REPLACE_DEEP_LEARNING.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "skills": [
+      "Deep Learning",
+      "Neural Networks"
+    ],
+    "verified": true
+  },
+  {
+    "name": "The Joy of Computing using Python",
+    "provider": "NPTEL",
+    "year": 2025,
+    "category": "Programming",
+    "description": "Replace this starter record with your actual certificate metadata and file.",
+    "certificate": "assets/documents/certificates/REPLACE_JOY_OF_COMPUTING.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "skills": [
+      "Python",
+      "Programming"
+    ],
+    "verified": true
+  },
+  {
+    "name": "Machine Learning",
+    "provider": "IIT / Replace Provider",
+    "year": 2024,
+    "category": "Machine Learning",
+    "description": "Replace this starter record with your actual certificate metadata and file.",
+    "certificate": "assets/documents/certificates/REPLACE_MACHINE_LEARNING.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "skills": [
+      "Machine Learning",
+      "Model Evaluation"
+    ],
+    "verified": true
+  }
+]

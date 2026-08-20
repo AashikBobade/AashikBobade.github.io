@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Multilingual Sentiment Analysis with Gemma",
+    "category": "GenAI",
+    "description": "Fine-tuned Gemma-3-1B-IT using QLoRA/LoRA for multilingual sentiment analysis across 13 Indian languages.",
+    "stack": [
+      "Gemma",
+      "QLoRA",
+      "LoRA",
+      "Transformers",
+      "PEFT",
+      "PyTorch"
+    ],
+    "metric": "Macro F1: 0.95454",
+    "image": "assets/images/projects/project-genai.svg",
+    "github": "#",
+    "demo": "#"
+  },
+  {
+    "name": "Taxi Fare Guru",
+    "category": "Machine Learning",
+    "description": "End-to-end regression workflow for taxi fare prediction using feature engineering and ensemble learning.",
+    "stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "XGBoost"
+    ],
+    "metric": "R\u00b2: 0.94871 \u00b7 Rank 30/714",
+    "image": "assets/images/projects/project-taxi.svg",
+    "github": "#",
+    "demo": "#"
+  },
+  {
+    "name": "Great Barrier Reef Object Detection",
+    "category": "Computer Vision",
+    "description": "Kaggle computer-vision project focused on object detection using TensorFlow and image-based model workflows.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "Computer Vision",
+      "Kaggle"
+    ],
+    "metric": "Object detection pipeline",
+    "image": "assets/images/projects/project-cv.svg",
+    "github": "#",
+    "demo": "#"
+  },
+  {
+    "name": "MLOps IRIS Inference Pipeline",
+    "category": "MLOps",
+    "description": "Production-style ML pipeline using DVC, MLflow, Docker, GCP, Artifact Registry, GKE, HPA and load testing.",
+    "stack": [
+      "DVC",
+      "MLflow",
+      "Docker",
+      "GKE",
+      "Artifact Registry",
+      "Kubernetes"
+    ],
+    "metric": "Deployable API + autoscaling",
+    "image": "assets/images/projects/project-mlops.svg",
+    "github": "#",
+    "demo": "#"
+  },
+  {
+    "name": "Heart Disease Prediction API",
+    "category": "MLOps",
+    "description": "Classification pipeline with hyperparameter tuning, fairness evaluation and Kubernetes deployment.",
+    "stack": [
+      "Scikit-learn",
+      "GridSearchCV",
+      "Fairlearn",
+      "Docker",
+      "GKE"
+    ],
+    "metric": "Accuracy: 0.847",
+    "image": "assets/images/projects/project-heart.svg",
+    "github": "#",
+    "demo": "#"
+  },
+  {
+    "name": "Grocery Store Web App",
+    "category": "Web Development",
+    "description": "Flask-based grocery store application with SQLite and SQLAlchemy, built as an application development project.",
+    "stack": [
+      "Flask",
+      "SQLite",
+      "SQLAlchemy",
+      "Bootstrap"
+    ],
+    "metric": "Full-stack web application",
+    "image": "assets/images/projects/project-web.svg",
+    "github": "#",
+    "demo": "#"
+  }
+]

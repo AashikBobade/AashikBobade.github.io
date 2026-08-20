@@ -1,0 +1,71 @@
+{
+  "name": "Aashik Arun Bobade",
+  "title": "AI/ML Engineer \u00b7 Data Scientist \u00b7 Deep Learning \u00b7 GenAI",
+  "about": "I am a data and AI professional focused on turning raw data into useful intelligent systems. My work spans machine learning, deep learning, generative AI, LLM fine-tuning, MLOps and practical software engineering. I enjoy working end-to-end: understanding the problem, preparing the data, building the model, evaluating it rigorously and taking it toward production.",
+  "location": "India",
+  "availability": "Open to AI/ML, Data Science & AI Engineering opportunities",
+  "educationHeadline": "BS in Data Science & Applications \u00b7 B.Tech in Electronics",
+  "email": "replace-with-your-email@example.com",
+  "social": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/REPLACE_ME",
+      "icon": "bi-github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/REPLACE_ME/",
+      "icon": "bi-linkedin"
+    },
+    {
+      "label": "Kaggle",
+      "url": "https://www.kaggle.com/REPLACE_ME",
+      "icon": "bi-trophy"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:replace-with-your-email@example.com",
+      "icon": "bi-envelope"
+    }
+  ],
+  "quickProfile": [
+    {
+      "label": "Focus",
+      "value": "AI/ML \u00b7 GenAI \u00b7 MLOps"
+    },
+    {
+      "label": "Languages",
+      "value": "Python \u00b7 SQL \u00b7 C/C++ \u00b7 Java \u00b7 Shell"
+    },
+    {
+      "label": "Core stack",
+      "value": "PyTorch \u00b7 TensorFlow \u00b7 Transformers \u00b7 Scikit-learn"
+    },
+    {
+      "label": "Cloud & DevOps",
+      "value": "GCP \u00b7 Docker \u00b7 Kubernetes \u00b7 MLflow \u00b7 DVC"
+    },
+    {
+      "label": "Web",
+      "value": "Flask \u00b7 FastAPI \u00b7 Django \u00b7 Bootstrap"
+    }
+  ],
+  "stats": [
+    {
+      "value": "0.95+",
+      "label": "Macro F1 on a multilingual sentiment task"
+    },
+    {
+      "value": "0.9487",
+      "label": "R\u00b2 on Taxi Fare Guru"
+    },
+    {
+      "value": "30/714",
+      "label": "Kaggle rank on Taxi Fare Guru"
+    },
+    {
+      "value": "13",
+      "label": "Indian languages in a fine-tuning project"
+    }
+  ]
+}

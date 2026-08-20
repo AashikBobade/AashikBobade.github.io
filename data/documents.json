@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Resume",
+    "category": "Resume",
+    "description": "Current professional resume.",
+    "type": "pdf",
+    "file": "assets/documents/Aashik_Bobade_Resume.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "downloadName": "Aashik_Bobade_Resume.pdf"
+  },
+  {
+    "title": "Degree Certificate \u2014 BS",
+    "category": "Degrees",
+    "description": "Replace with your official degree certificate.",
+    "type": "pdf",
+    "file": "assets/documents/degrees/REPLACE_BS_DEGREE.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "downloadName": "Aashik_Bobade_BS_Degree.pdf"
+  },
+  {
+    "title": "Degree Certificate \u2014 B.Tech",
+    "category": "Degrees",
+    "description": "Replace with your official degree certificate.",
+    "type": "pdf",
+    "file": "assets/documents/degrees/REPLACE_BTECH_DEGREE.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "downloadName": "Aashik_Bobade_BTech_Degree.pdf"
+  },
+  {
+    "title": "NPTEL Certificate",
+    "category": "Certificates",
+    "description": "Replace with a real NPTEL certificate.",
+    "type": "pdf",
+    "file": "assets/documents/certificates/REPLACE_NPTEL_CERTIFICATE.pdf",
+    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "downloadName": "Aashik_Bobade_NPTEL_Certificate.pdf"
+  }
+]
