@@ -1,8 +1,21 @@
 [
   {
+    "degree": "Postgraduate Diploma in Artificial Intelligence & Machine Learning",
+    "institution": "Indian Institute of Technology Madras",
+    "period": "2025 - 2026",
+    "location": "Chennai, India",
+    "description": "Postgraduate coursework with emphasis on advanced machine learning, LLMs, GenAI, Reinforcement Learning and MLOps-related topics.",
+    "highlights": [
+      "MLOps",
+      "Reinforcement Learning",
+      "LLMs",
+      "GenAI"
+    ]
+  },
+  {
     "degree": "BS in Data Science & Applications",
     "institution": "Indian Institute of Technology Madras",
-    "period": "Completed",
+    "period": "2021 — 2025",
     "location": "Chennai, India",
     "description": "Data Science and Applications program with a strong foundation in statistics, machine learning, programming, data management and applied analytics.",
     "highlights": [
@@ -15,26 +28,13 @@
   {
     "degree": "B.Tech in Electronics",
     "institution": "K J Somaiya College Of Engineering",
-    "period": "Completed",
+    "period": "2020 - 2024",
     "location": "Mumbai, India",
     "description": "Engineering foundation spanning electronics, programming, systems and problem solving.",
     "highlights": [
       "Electronics",
       "Programming",
       "Engineering Systems"
-    ]
-  },
-  {
-    "degree": "PG Diploma",
-    "institution": "Indian Institute of Technology Madras",
-    "period": "Completed",
-    "location": "India",
-    "description": "Postgraduate-level coursework with emphasis on advanced machine learning, LLMs, GenAI, Reinforcement Learning and MLOps-related topics.",
-    "highlights": [
-      "MLOps",
-      "Reinforcement Learning",
-      "LLMs",
-      "GenAI"
     ]
   }
 ]
