@@ -1,26 +1,11 @@
 [
   {
-    "title": "Kaggle Rank \u2014 Taxi Fare Guru",
-    "detail": "Ranked 30 / 714",
-    "description": "Achieved an R\u00b2 score of 0.94871 on a taxi-fare prediction competition.",
-    "icon": "bi-trophy"
-  },
-  {
-    "title": "Multilingual Sentiment Analysis",
-    "detail": "Macro F1: 0.95454",
-    "description": "Fine-tuned a compact LLM using QLoRA/LoRA for sentiment analysis across 13 Indian languages.",
-    "icon": "bi-translate"
-  },
-  {
-    "title": "NPTEL Teaching Assistance",
-    "detail": "Multiple courses",
-    "description": "Supported Deep Learning, Python programming and Discrete Mathematics learning across several terms.",
-    "icon": "bi-mortarboard"
-  },
-  {
-    "title": "Community & Event Organization",
-    "detail": "Large-scale events",
-    "description": "Organized religious and community events with volunteer coordination and large attendee participation.",
-    "icon": "bi-people"
+    "title": "GATE 2025 — Data Science & Artificial Intelligence (DA)",
+    "detail": "Qualified",
+    "description": "Qualified GATE 2025 in the Data Science and Artificial Intelligence (DA) paper.",
+    "icon": "bi-award",
+    "organizedBy": "Indian Institute of Technology, Roorkee",
+    "registrationNumber": "DA25S52061063",
+    "verificationId": "c4fc105af58889a04a2eba1a34b4ebf8"
   }
 ]

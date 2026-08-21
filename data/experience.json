@@ -7,19 +7,59 @@
     "tags": [
       "AI",
       "Machine Learning",
-      "Teaching"
+      "Teaching",
+      "Communication"
     ]
   },
   {
-    "role": "Teaching Assistant",
-    "organization": "NPTEL",
-    "period": "2022 \u2013 2025",
-    "description": "Teaching assistance across multiple NPTEL offerings, including Deep Learning, The Joy of Computing using Python and Discrete Mathematics.",
+    "role": "Teaching Assistant — NPTEL",
+    "organization": "NPTEL · IIT Madras",
+    "period": "Jul 2022 - Oct 2025",
+    "description": "Served as a Teaching Assistant for multiple NPTEL online certification courses across several terms, supporting learners in Discrete Mathematics, Deep Learning and Python programming.",
     "tags": [
+      "Teaching",
       "NPTEL",
+      "Discrete Mathematics",
       "Deep Learning",
-      "Python",
-      "Mathematics"
+      "Python"
+    ],
+    "documents": [
+      {
+        "title": "Teaching Assistant — Discrete Mathematics",
+        "period": "Jul-Oct 2022",
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc22-cs123.jpg",
+        "type": "image"
+      },
+      {
+        "title": "Teaching Assistant — Discrete Mathematics",
+        "period": "Jul-Oct 2023",
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc23-cs109.jpg",
+        "type": "image"
+      },
+      {
+        "title": "Teaching Assistant — Discrete Mathematics",
+        "period": "Jan-Apr 2024",
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs58.jpg",
+        "type": "image"
+      },
+      {
+        "title": "Teaching Assistant — Deep Learning · IIT Ropar",
+        "period": "Jul-Oct 2024",
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs114.jpg",
+        "type": "image"
+      },
+      {
+        "title": "Teaching Assistant — Deep Learning · IIT Ropar",
+        "period": "Jan-Apr 2025",
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs21.jpg",
+        "type": "image"
+      },
+      {
+        "title": "Teaching Assistant — The Joy of Computing using Python",
+        "period": "Jul-Oct 2025",
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs103.jpg",
+        "type": "image"
+      }
     ]
   },
   {
@@ -45,14 +85,43 @@
     ]
   },
   {
-    "role": "Teaching Assistant \u2014 C Programming Lab",
-    "organization": "IIT Madras \u2014 BS Electronic Systems",
+    "role": "Teaching Assistant — C Programming Lab",
+    "organization": "IIT Madras · BS in Electronic Systems",
     "period": "Dec 2023",
-    "description": "Supported lab sessions and students learning introductory C programming.",
+    "description": "Served as a Teaching Assistant for the in-person laboratory component of Introduction to C Programming, supporting students with programming concepts, laboratory activities and assigned coursework.",
     "tags": [
-      "C",
-      "Programming",
-      "Labs"
-    ]
+      "C Programming",
+      "Teaching",
+      "Laboratory Instruction",
+      "Problem Solving"
+    ],
+    "documents": [
+    {
+      "title": "Teaching Assistant Certificate — C Programming Lab",
+      "file": "assets/documents/teaching/IIT-Madras-C-Programming-Lab-TA-Certificate.jpg",
+      "type": "image"
+    }
+  ]
+  },
+  {
+    "role": "Research Intern — Social Network and Computational Mathematics",
+    "organization": "Indian Institute of Technology Ropar · Department of Computer Science & Engineering",
+    "period": "May 2022 \u2014 Jul 2022",
+    "description": "Explored applications of Linear Algebra, Group Theory and Cryptography, including RSA, as part of a research internship. Also contributed to organizing CODE-O-LYMPICS, a competitive programming hackathon, supporting logistics and evaluation.",
+    "tags": [
+      "Research",
+      "Linear Algebra",
+      "Group Theory",
+      "Cryptography",
+      "RSA",
+      "Competitive Programming"
+    ],
+    "documents": [
+      {
+      "title": "Research Internship Certificate",
+      "file": "assets/documents/internships/Aashik Arun (CSE).pdf",
+      "type": "pdf"
+    }
+  ]
   }
 ]

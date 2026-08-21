@@ -9,29 +9,24 @@
   "social": [
     {
       "label": "GitHub",
-      "url": "https://github.com/REPLACE_ME",
+      "url": "https://github.com/AashikBobade",
       "icon": "bi-github"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/REPLACE_ME/",
+      "url": "https://www.linkedin.com/in/aashik-bobade/",
       "icon": "bi-linkedin"
     },
     {
-      "label": "Kaggle",
-      "url": "https://www.kaggle.com/REPLACE_ME",
-      "icon": "bi-trophy"
-    },
-    {
       "label": "Email",
-      "url": "mailto:replace-with-your-email@example.com",
+      "url": "mailto:bobadeaashik@gmail.com",
       "icon": "bi-envelope"
     }
   ],
   "quickProfile": [
     {
       "label": "Focus",
-      "value": "AI/ML \u00b7 GenAI \u00b7 MLOps"
+      "value": "AI/ML \u00b7 Data Science \u00b7 GenAI"
     },
     {
       "label": "Languages",
@@ -39,7 +34,7 @@
     },
     {
       "label": "Core stack",
-      "value": "PyTorch \u00b7 TensorFlow \u00b7 Transformers \u00b7 Scikit-learn"
+      "value": "PyTorch \u00b7 Scikit-learn \u00b7 Transformers \u00b7 TensorFlow"
     },
     {
       "label": "Cloud & DevOps",
@@ -52,20 +47,20 @@
   ],
   "stats": [
     {
-      "value": "0.95+",
-      "label": "Macro F1 on a multilingual sentiment task"
+    "value": "IIT Madras",
+    "label": "BS in Data Science & Applications"
     },
     {
-      "value": "0.9487",
-      "label": "R\u00b2 on Taxi Fare Guru"
+    "value": "AI/ML",
+    "label": "Data Science · Machine Learning · Deep Learning"
     },
     {
-      "value": "30/714",
-      "label": "Kaggle rank on Taxi Fare Guru"
+    "value": "B.Tech",
+    "label": "Electronics Engineering"
     },
     {
-      "value": "13",
-      "label": "Indian languages in a fine-tuning project"
+    "value": "3+",
+    "label": "Years of Teaching & TA Experience"
     }
   ]
 }

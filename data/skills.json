@@ -5,12 +5,12 @@
     "skills": [
       "Python",
       "SQL",
-      "C/C++",
-      "Java",
-      "Shell",
       "NumPy",
       "Pandas",
-      "SciPy"
+      "SciPy",
+      "Shell",
+      "C/C++",
+      "Java"
     ]
   },
   {
@@ -20,8 +20,7 @@
       "Scikit-learn",
       "XGBoost",
       "Feature Engineering",
-      "Model Evaluation",
-      "Fairlearn"
+      "Model Evaluation"
     ]
   },
   {
@@ -50,8 +49,7 @@
       "DVC",
       "Kubernetes",
       "GKE",
-      "GitHub Actions",
-      "Celery"
+      "GitHub Actions"
     ]
   },
   {
@@ -75,7 +73,6 @@
     "skills": [
       "NetworkX",
       "Reinforcement Learning",
-      "Computer Vision",
       "Data Visualization",
       "Plotly",
       "Matplotlib"

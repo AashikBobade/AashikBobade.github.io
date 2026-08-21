@@ -1,0 +1,44 @@
+[
+    {
+        "name": "Introduction to Cloud Computing with GCP",
+        "provider": "IIT Madras BS Degree Program",
+        "year": 2026,
+        "date": "30 May 2026 - 31 May 2026",
+        "category": "Cloud Computing",
+        "description": "Workshop introducing cloud computing concepts using Google Cloud Platform.",
+        "certificate": "assets/documents/workshops/iit-madras-cloud-computing-gcp.pdf",
+        "skills": [
+        "Cloud Computing",
+        "Google Cloud Platform",
+        "GCP"
+        ]
+    },
+    {
+        "name": "Deep Learning Using PyTorch",
+        "provider": "IIT Madras BS Program",
+        "year": 2025,
+        "date": "2 Jan 2025 - 5 Jan 2025",
+        "category": "Deep Learning",
+        "description": "Workshop covering deep learning using the PyTorch framework.",
+        "certificate": "assets/documents/workshops/iit-madras-deep-learning-pytorch.pdf",
+        "skills": [
+            "Deep Learning",
+            "PyTorch",
+            "Neural Networks"
+        ]
+    },
+    {
+        "name": "Machine Learning Techniques - Workshop in NumPy Library",
+        "provider": "IIT Madras BS Program",
+        "year": 2024,
+        "date": "Jan 2024",
+        "category": "Machine Learning",
+        "description": "Workshop focused on machine learning techniques using the NumPy library.",
+        "certificate": "assets/documents/workshops/iit-madras-machine-learning-numpy.pdf",
+        "skills": [
+            "Machine Learning",
+            "NumPy",
+            "Python"
+        ]
+    }
+]

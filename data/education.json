@@ -3,7 +3,7 @@
     "degree": "BS in Data Science & Applications",
     "institution": "Indian Institute of Technology Madras",
     "period": "Completed",
-    "location": "India",
+    "location": "Chennai, India",
     "description": "Data Science and Applications program with a strong foundation in statistics, machine learning, programming, data management and applied analytics.",
     "highlights": [
       "Data Science",
@@ -14,9 +14,9 @@
   },
   {
     "degree": "B.Tech in Electronics",
-    "institution": "Engineering Degree",
+    "institution": "K J Somaiya College Of Engineering",
     "period": "Completed",
-    "location": "India",
+    "location": "Mumbai, India",
     "description": "Engineering foundation spanning electronics, programming, systems and problem solving.",
     "highlights": [
       "Electronics",
@@ -25,15 +25,15 @@
     ]
   },
   {
-    "degree": "PG Diploma Coursework",
+    "degree": "PG Diploma",
     "institution": "Indian Institute of Technology Madras",
-    "period": "Current / Last Term",
+    "period": "Completed",
     "location": "India",
-    "description": "Postgraduate-level coursework with emphasis on advanced machine learning, computer vision and MLOps-related topics.",
+    "description": "Postgraduate-level coursework with emphasis on advanced machine learning, LLMs, GenAI, Reinforcement Learning and MLOps-related topics.",
     "highlights": [
       "MLOps",
-      "Advanced Algorithms",
-      "Computer Vision",
+      "Reinforcement Learning",
+      "LLMs",
       "GenAI"
     ]
   }

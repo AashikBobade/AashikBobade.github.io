@@ -1,44 +1,285 @@
 [
   {
+    "name": "Data Mining",
+    "provider": "NPTEL · IIT Kharagpur",
+    "year": 2024,
+    "category": "Data Science",
+    "description": "NPTEL certification covering data mining concepts, techniques and analytical approaches.",
+    "skills": [
+      "Data Mining",
+      "Data Analysis",
+      "Machine Learning"
+    ],
+    "distinction": "Elite · Top 5%",
+    "certificateId": "NPTEL24CS22S350300254"
+  },
+  {
+    "name": "Artificial Intelligence: Knowledge Representation and Reasoning",
+    "provider": "NPTEL · IIT Madras",
+    "year": 2024,
+    "category": "Artificial Intelligence",
+    "description": "NPTEL certification covering knowledge representation, reasoning and foundational artificial intelligence concepts.",
+    "skills": [
+      "Artificial Intelligence",
+      "Knowledge Representation",
+      "Reasoning"
+    ],
+    "certificateId": "NPTEL24CS14S962400109"
+  },
+  {
+    "name": "Design and Analysis of Algorithms",
+    "provider": "NPTEL · IIT Madras",
+    "year": 2023,
+    "category": "Algorithms",
+    "description": "NPTEL certification covering algorithm design, analysis and computational problem solving.",
+    "skills": [
+      "Algorithms",
+      "Algorithm Analysis",
+      "Problem Solving"
+    ],
+    "certificateId": "NPTEL23CS16S35190624"
+  },
+  {
     "name": "Deep Learning",
-    "provider": "NPTEL",
-    "year": 2025,
+    "provider": "NPTEL · IIT Madras",
+    "year": 2023,
     "category": "Deep Learning",
-    "description": "Replace this starter record with your actual certificate metadata and file.",
-    "certificate": "assets/documents/certificates/REPLACE_DEEP_LEARNING.pdf",
-    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "description": "NPTEL certification covering deep learning concepts and neural network based approaches.",
     "skills": [
       "Deep Learning",
-      "Neural Networks"
+      "Neural Networks",
+      "Artificial Intelligence"
     ],
-    "verified": true
+    "certificateId": "NPTEL23CS110S642302043"
   },
   {
-    "name": "The Joy of Computing using Python",
-    "provider": "NPTEL",
-    "year": 2025,
-    "category": "Programming",
-    "description": "Replace this starter record with your actual certificate metadata and file.",
-    "certificate": "assets/documents/certificates/REPLACE_JOY_OF_COMPUTING.pdf",
-    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "name": "Social Networks",
+    "provider": "NPTEL · IIT Madras",
+    "year": 2022,
+    "category": "Computer Science",
+    "description": "NPTEL certification covering fundamental concepts and techniques related to social network analysis.",
     "skills": [
-      "Python",
-      "Programming"
+      "Social Network Analysis",
+      "Graph Theory",
+      "Networks"
     ],
-    "verified": true
+    "certificateId": "NPTEL22CS121S53580284"
   },
   {
-    "name": "Machine Learning",
-    "provider": "IIT / Replace Provider",
-    "year": 2024,
-    "category": "Machine Learning",
-    "description": "Replace this starter record with your actual certificate metadata and file.",
-    "certificate": "assets/documents/certificates/REPLACE_MACHINE_LEARNING.pdf",
-    "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
+    "name": "Build a natural language processing solution with Azure AI Language",
+    "provider": "Microsoft · Applied Skills",
+    "year": "2024",
+    "category": "Artificial Intelligence",
+    "certificateType": "MICROSOFT APPLIED SKILLS",
+    "description": "Microsoft Applied Skills credential demonstrating the ability to build a natural language processing solution using Azure AI Language.",
     "skills": [
-      "Machine Learning",
-      "Model Evaluation"
+      "Natural Language Processing",
+      "Azure AI Language",
+      "Azure AI"
     ],
-    "verified": true
+    "verificationId": "4202A8E57457F5EF",
+    "verificationUrl": "https://learn.microsoft.com/api/credentials/share/en-us/AashikBobade-0575/4202A8E57457F5EF?sharingId=A5F2B27FCDC2B9A4"
+  },
+  {
+    "name": "Build an Azure AI Vision solution",
+    "provider": "Microsoft · Applied Skills",
+    "year": "2024",
+    "category": "Computer Vision",
+    "certificateType": "MICROSOFT APPLIED SKILLS",
+    "description": "Microsoft Applied Skills credential demonstrating the ability to build an AI-powered computer vision solution using Azure AI Vision.",
+    "skills": [
+      "Computer Vision",
+      "Azure AI Vision",
+      "Azure AI"
+    ],
+    "verificationId": "E8D348DFC01A264F",
+    "verificationUrl": "https://learn.microsoft.com/api/credentials/share/en-us/AashikBobade-0575/E8D348DFC01A264F?sharingId=A5F2B27FCDC2B9A4"
+  },
+  {
+    "name": "Create an intelligent document processing solution with Azure AI Document Intelligence",
+    "provider": "Microsoft · Applied Skills",
+    "year": "2024",
+    "category": "Artificial Intelligence",
+    "certificateType": "MICROSOFT APPLIED SKILLS",
+    "description": "Microsoft Applied Skills credential demonstrating the ability to create an intelligent document processing solution using Azure AI Document Intelligence.",
+    "skills": [
+      "Document Intelligence",
+      "Intelligent Document Processing",
+      "Azure AI",
+      "OCR"
+    ],
+    "verificationId": "12BDFFFCFE7FC043",
+    "verificationUrl": "https://learn.microsoft.com/api/credentials/share/en-us/AashikBobade-0575/12BDFFFCFE7FC043?sharingId=A5F2B27FCDC2B9A4"
+  },
+  {
+    "name": "Neural Networks and Deep Learning",
+    "provider": "DeepLearning.AI · Coursera",
+    "year": 2023,
+    "category": "Deep Learning",
+    "description": "Online non-credit course covering neural networks and deep learning fundamentals, authorized by DeepLearning.AI and offered through Coursera.",
+    "certificate": "assets/documents/certificates/coursera/coursera-neural-networks-and-deep-learning.pdf",
+    "skills": [
+      "Neural Networks",
+      "Deep Learning",
+      "Machine Learning"
+    ],
+    "verificationId": "WV5NBG4W8NXA",
+    "verificationUrl": "https://coursera.org/verify/WV5NBG4W8NXA"
+  },
+  {
+    "name": "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
+    "provider": "DeepLearning.AI · Coursera",
+    "year": 2023,
+    "category": "Deep Learning",
+    "description": "Online non-credit course covering hyperparameter tuning, regularization and optimization techniques for improving deep neural networks.",
+    "certificate": "assets/documents/certificates/coursera/coursera-improving-deep-neural-networks.pdf",
+    "skills": [
+      "Deep Learning",
+      "Hyperparameter Tuning",
+      "Regularization",
+      "Optimization"
+    ],
+    "verificationId": "3ED8FSTGYFA5",
+    "verificationUrl": "https://coursera.org/verify/3ED8FSTGYFA5"
+  },
+  {
+    "name": "Data Analysis and Visualization",
+    "provider": "University at Buffalo, The State University of New York · Coursera",
+    "year": 2023,
+    "category": "Data Science",
+    "description": "Online non-credit course covering data analysis and visualization, authorized by the University at Buffalo and offered through Coursera.",
+    "certificate": "assets/documents/certificates/coursera/coursera-data-analysis-and-visualization.pdf",
+    "skills": [
+      "Data Analysis",
+      "Data Visualization"
+    ],
+    "verificationId": "2GPCNF8Z8A4W",
+    "verificationUrl": "https://coursera.org/verify/2GPCNF8Z8A4W"
+  },
+
+  {
+    "name": "Data Science Ethics",
+    "provider": "University of Michigan · Coursera",
+    "year": 2023,
+    "category": "Data Science",
+    "description": "Online non-credit course on ethical considerations and responsible practices in data science.",
+    "certificate": "assets/documents/certificates/coursera/coursera-data-science-ethics.pdf",
+    "skills": [
+      "Data Science Ethics",
+      "Responsible AI"
+    ],
+    "verificationId": "9QUW5JP29J3Y",
+    "verificationUrl": "https://coursera.org/verify/9QUW5JP29J3Y"
+  },
+
+  {
+    "name": "Data-Driven Process Improvement",
+    "provider": "University at Buffalo, The State University of New York · Coursera",
+    "year": 2023,
+    "category": "Data Science",
+    "description": "Online non-credit course focused on applying data-driven approaches to process improvement.",
+    "certificate": "assets/documents/certificates/coursera/coursera-data-driven-process-improvement.pdf",
+    "skills": [
+      "Data Analysis",
+      "Process Improvement",
+      "Data-Driven Decision Making"
+    ],
+    "verificationId": "SH5ZEKZX5H2N",
+    "verificationUrl": "https://coursera.org/verify/SH5ZEKZX5H2N"
+  },
+
+  {
+    "name": "Entrepreneurship I: Laying the Foundation",
+    "provider": "University of Illinois at Urbana-Champaign · Coursera",
+    "year": 2023,
+    "category": "Entrepreneurship",
+    "description": "Online non-credit course covering foundational concepts in entrepreneurship.",
+    "certificate": "assets/documents/certificates/coursera/coursera-entrepreneurship-i-laying-the-foundation.pdf",
+    "skills": [
+      "Entrepreneurship",
+      "Business Foundations"
+    ],
+    "verificationId": "5E2C994RKXZK",
+    "verificationUrl": "https://coursera.org/verify/5E2C994RKXZK"
+  },
+
+  {
+    "name": "Entrepreneurship II: Preparing for Launch",
+    "provider": "University of Illinois at Urbana-Champaign · Coursera",
+    "year": 2023,
+    "category": "Entrepreneurship",
+    "description": "Online non-credit course focused on preparing entrepreneurial ideas and ventures for launch.",
+    "certificate": "assets/documents/certificates/coursera/coursera-entrepreneurship-ii-preparing-for-launch.pdf",
+    "skills": [
+      "Entrepreneurship",
+      "Business Strategy",
+      "Venture Development"
+    ],
+    "verificationId": "GAFACQXZ9WTN",
+    "verificationUrl": "https://coursera.org/verify/GAFACQXZ9WTN"
+  },
+
+  {
+    "name": "Brand New Brand",
+    "provider": "California Institute of the Arts · Coursera",
+    "year": 2023,
+    "category": "Design",
+    "description": "Online non-credit course covering foundational concepts in brand development and visual identity.",
+    "certificate": "assets/documents/certificates/coursera/coursera-brand-new-brand.pdf",
+    "skills": [
+      "Branding",
+      "Visual Identity",
+      "Graphic Design"
+    ],
+    "verificationId": "QYN4PRAPBY3A",
+    "verificationUrl": "https://coursera.org/verify/QYN4PRAPBY3A"
+  },
+
+  {
+    "name": "Fundamentals of Graphic Design",
+    "provider": "California Institute of the Arts · Coursera",
+    "year": 2023,
+    "category": "Design",
+    "description": "Online non-credit course covering fundamental principles and concepts of graphic design.",
+    "certificate": "assets/documents/certificates/coursera/coursera-fundamentals-of-graphic-design.pdf",
+    "skills": [
+      "Graphic Design",
+      "Design Principles",
+      "Visual Communication"
+    ],
+    "verificationId": "K55W7KE583JX",
+    "verificationUrl": "https://coursera.org/verify/K55W7KE583JX"
+  },
+
+  {
+    "name": "Introduction to Imagemaking",
+    "provider": "California Institute of the Arts · Coursera",
+    "year": 2023,
+    "category": "Design",
+    "description": "Online non-credit course introducing fundamental concepts and techniques in imagemaking.",
+    "certificate": "assets/documents/certificates/coursera/coursera-introduction-to-imagemaking.pdf",
+    "skills": [
+      "Imagemaking",
+      "Graphic Design",
+      "Visual Communication"
+    ],
+    "verificationId": "YHRH5Z8XP7T8",
+    "verificationUrl": "https://coursera.org/verify/YHRH5Z8XP7T8"
+  },
+
+  {
+    "name": "Introduction to Typography",
+    "provider": "California Institute of the Arts · Coursera",
+    "year": 2023,
+    "category": "Design",
+    "description": "Online non-credit course introducing fundamental principles of typography and type design.",
+    "certificate": "assets/documents/certificates/coursera/coursera-introduction-to-typography.pdf",
+    "skills": [
+      "Typography",
+      "Graphic Design",
+      "Visual Communication"
+    ],
+    "verificationId": "YNBDWEFYL7VH",
+    "verificationUrl": "https://coursera.org/verify/YNBDWEFYL7VH"
   }
 ]

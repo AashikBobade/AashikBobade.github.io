@@ -13,7 +13,7 @@
     ],
     "metric": "Macro F1: 0.95454",
     "image": "assets/images/projects/project-genai.svg",
-    "github": "#",
+    "github": "https://github.com/AashikBobade/NPPE-Multilingual-Sentiment-Classification",
     "demo": "#"
   },
   {
@@ -29,54 +29,24 @@
     ],
     "metric": "R\u00b2: 0.94871 \u00b7 Rank 30/714",
     "image": "assets/images/projects/project-taxi.svg",
-    "github": "#",
+    "github": "https://github.com/AashikBobade/Taxi-Fare-Guru-ML-Project",
     "demo": "#"
   },
   {
-    "name": "Great Barrier Reef Object Detection",
-    "category": "Computer Vision",
-    "description": "Kaggle computer-vision project focused on object detection using TensorFlow and image-based model workflows.",
+    "name": "Business Data Management Capstone Project",
+    "category": "Data Analytics",
+    "description": "End-to-end business data analysis for a garment firm, covering data collection, cleaning, preprocessing, ETL, exploratory analysis, time-series sales analysis, KPI engineering and data-driven business recommendations.",
     "stack": [
+      "Excel",
       "Python",
-      "TensorFlow",
-      "Computer Vision",
-      "Kaggle"
+      "Pandas",
+      "ETL",
+      "EDA",
+      "Time-Series Analysis",
+      "KPI Engineering"
     ],
-    "metric": "Object detection pipeline",
-    "image": "assets/images/projects/project-cv.svg",
-    "github": "#",
-    "demo": "#"
-  },
-  {
-    "name": "MLOps IRIS Inference Pipeline",
-    "category": "MLOps",
-    "description": "Production-style ML pipeline using DVC, MLflow, Docker, GCP, Artifact Registry, GKE, HPA and load testing.",
-    "stack": [
-      "DVC",
-      "MLflow",
-      "Docker",
-      "GKE",
-      "Artifact Registry",
-      "Kubernetes"
-    ],
-    "metric": "Deployable API + autoscaling",
-    "image": "assets/images/projects/project-mlops.svg",
-    "github": "#",
-    "demo": "#"
-  },
-  {
-    "name": "Heart Disease Prediction API",
-    "category": "MLOps",
-    "description": "Classification pipeline with hyperparameter tuning, fairness evaluation and Kubernetes deployment.",
-    "stack": [
-      "Scikit-learn",
-      "GridSearchCV",
-      "Fairlearn",
-      "Docker",
-      "GKE"
-    ],
-    "metric": "Accuracy: 0.847",
-    "image": "assets/images/projects/project-heart.svg",
+    "metric": "End-to-End Business Analysis",
+    "image": "assets/images/projects/project-bdm.svg",
     "github": "#",
     "demo": "#"
   },

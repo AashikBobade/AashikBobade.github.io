@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Minor in Generative AI",
+    "provider": "Indian Institute of Technology Madras",
+    "year": 2025,
+    "date": "31 December 2025",
+    "description": "Academic minor earned as part of the BS in Data Science and Applications by successfully completing advanced coursework in large language models, deep learning and generative AI.",
+    "courses": [
+      {
+        "code": "CS5001",
+        "name": "Large Language Models"
+      },
+      {
+        "code": "DA5013",
+        "name": "Deep Learning Practice"
+      },
+      {
+        "code": "DA5002",
+        "name": "Mathematical Foundations of Generative AI"
+      }
+    ],
+    "certificate": "assets/documents/education/minors/minor-generative-ai.pdf",
+    "skills": [
+      "Generative AI",
+      "Large Language Models",
+      "Deep Learning"
+    ]
+  },
+  {
+    "name": "Minor in Economics and Finance",
+    "provider": "Indian Institute of Technology Madras",
+    "year": 2025,
+    "date": "15 September 2025",
+    "description": "Academic minor earned as part of the BS in Data Science and Applications through coursework in corporate finance, managerial economics and game theory.",
+    "courses": [
+      {
+        "code": "MS3034",
+        "name": "Corporate Finance"
+      },
+      {
+        "code": "MS3033",
+        "name": "Managerial Economics"
+      },
+      {
+        "code": "MS4023",
+        "name": "Game Theory and Strategy"
+      }
+    ],
+    "certificate": "assets/documents/education/minors/minor-economics-and-finance.pdf",
+    "skills": [
+      "Finance",
+      "Economics",
+      "Game Theory"
+    ]
+  }
+]

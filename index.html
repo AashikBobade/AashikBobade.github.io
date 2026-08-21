@@ -34,6 +34,7 @@
           <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#workshops">Workshops</a></li>
           <li class="nav-item"><a class="nav-link" href="#documents">Documents</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-item ms-lg-2">
@@ -63,7 +64,7 @@
               generative AI and production ML workflows.
             </p>
             <div class="d-flex flex-wrap gap-2 mt-4 reveal">
-              <a class="btn btn-primary btn-lg rounded-pill px-4" href="assets/documents/Aashik_Bobade_Resume.pdf" target="_blank" rel="noopener">
+              <a class="btn btn-primary btn-lg rounded-pill px-4" href="assets/documents/AashikArunBobadeResume.pdf" target="_blank" rel="noopener">
                 <i class="bi bi-file-earmark-person me-2"></i>View Resume
               </a>
               <a class="btn btn-outline-secondary btn-lg rounded-pill px-4" href="#projects">Explore Work</a>
@@ -72,7 +73,7 @@
           </div>
           <div class="col-lg-4 text-center">
             <div class="profile-shell reveal">
-              <img src="assets/images/profile.svg" class="profile-image" alt="Profile placeholder for Aashik Arun Bobade" />
+              <img src="assets/images/Aashik Arun Bobade 1.jpeg" class="profile-image" alt="Profile placeholder for Aashik Arun Bobade" />
               <div class="profile-badge">
                 <i class="bi bi-cpu"></i>
                 <span>AI / ML</span>
@@ -95,10 +96,46 @@
     </section>
 
     <section id="education" class="section-pad alt-section">
-      <div class="container">
-        <div class="section-heading reveal"><span class="section-kicker">02</span><h2>Education</h2></div>
-        <div id="educationTimeline" class="timeline"></div>
-      </div>
+
+        <div class="container">
+
+          <div class="section-heading reveal">
+            <span class="section-kicker">02</span>
+            <h2>Education</h2>
+          </div>
+
+          <!-- Your existing education timeline -->
+          <div id="educationTimeline" class="timeline"></div>
+
+
+          <!-- =====================================================
+              ACADEMIC MINORS
+          ====================================================== -->
+
+          <div class="education-subsection">
+
+            <div class="section-heading mb-4">
+              <span class="section-kicker">Academic Minors</span>
+
+              <h3>
+                Academic Minors
+              </h3>
+
+              <p class="text-secondary mt-2 mb-0">
+                Academic minors earned as part of the BS in Data Science
+                and Applications at IIT Madras.
+              </p>
+            </div>
+
+            <div
+              id="minorsGrid"
+              class="row g-4"
+            ></div>
+
+          </div>
+
+        </div>
+
     </section>
 
     <section id="experience" class="section-pad">
@@ -137,6 +174,53 @@
       </div>
     </section>
 
+    <!-- =========================================================
+        WORKSHOPS & TRAINING
+    ========================================================= -->
+
+    <section
+      id="workshops"
+      class="section"
+      aria-labelledby="workshops-title"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <div class="eyebrow">
+              Workshops & Training
+            </div>
+
+            <h2 id="workshops-title">
+              Technical Workshops
+            </h2>
+
+            <p class="text-secondary">
+              Hands-on workshops and technical training completed
+              alongside formal coursework.
+            </p>
+          </div>
+
+        </div>
+
+        <div
+          id="workshopsGrid"
+          class="row g-4"
+        ></div>
+
+        <div
+          id="workshopsEmpty"
+          class="text-center text-secondary d-none py-5"
+        >
+          No workshops found.
+        </div>
+
+      </div>
+
+    </section>
+
     <section id="skills" class="section-pad alt-section">
       <div class="container">
         <div class="section-heading reveal"><span class="section-kicker">06</span><h2>Technical Arsenal</h2></div>
@@ -164,7 +248,7 @@
               <i class="bi bi-folder2-open display-6 text-primary"></i>
               <h4 class="mt-3">Evidence, organized.</h4>
               <p class="text-secondary">Browse resumes, degrees, certificates, experience letters and achievements. Use the preview button for a quick look or open the original file in a new tab.</p>
-              <div class="small text-secondary"><i class="bi bi-shield-check me-1"></i>Only publish documents you are comfortable making public.</div>
+              <!-- <div class="small text-secondary"><i class="bi bi-shield-check me-1"></i>Only publish documents you are comfortable making public.</div> -->
             </div>
           </div>
           <div class="col-lg-8"><div id="documentsGrid" class="row g-3"></div></div>
