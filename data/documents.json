@@ -7,13 +7,5 @@
     "file": "assets/documents/AashikArunBobadeResume.pdf",
     "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
     "downloadName": "Aashik_Bobade_Resume.pdf"
-  },
-  {
-    "title": "Research Internship Certificate — IIT Ropar",
-    "category": "Internship",
-    "description": "Certificate for the research internship titled “Social Network and Computational Mathematics” at the Department of Computer Science and Engineering, IIT Ropar.",
-    "file": "assets/documents/internships/Aashik Arun (CSE).pdf",
-    "type": "pdf",
-    "downloadName": "Aashik Arun (CSE).pdf"
   }
 ]
