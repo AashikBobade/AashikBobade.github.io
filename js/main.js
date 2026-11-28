@@ -56,13 +56,76 @@ async function loadAllData() {
 
 
 /* =========================================================
+   PROFILE IMAGE ROTATION
+========================================================= */
+
+function renderRandomHeroImage(profile) {
+  const imageElement = document.getElementById("heroProfileImage");
+
+  if (!imageElement) {
+    return;
+  }
+
+  // Keep the HTML image as a fallback, while allowing multiple
+  // image paths to be configured in data/profile.json.
+  const fallbackImage = imageElement.getAttribute("src");
+  const configuredImages = Array.isArray(profile.heroImages)
+    ? profile.heroImages.filter(
+        imagePath => typeof imagePath === "string" && imagePath.trim()
+      )
+    : [];
+
+  const images = [...new Set(
+    (configuredImages.length ? configuredImages : [fallbackImage])
+      .filter(Boolean)
+      .map(imagePath => imagePath.trim())
+  )];
+
+  if (!images.length) {
+    return;
+  }
+
+  const storageKey = "portfolio-last-hero-image";
+  let previousImage = null;
+  let selectedImage;
+
+  try {
+    previousImage = localStorage.getItem(storageKey);
+  } catch (error) {
+    // Storage may be unavailable in restrictive browser settings.
+  }
+
+  // Avoid showing the same image twice in a row when at least two
+  // different images are configured.
+  const candidates = images.length > 1
+    ? images.filter(imagePath => imagePath !== previousImage)
+    : images;
+
+  const selectionPool = candidates.length ? candidates : images;
+  selectedImage = selectionPool[
+    Math.floor(Math.random() * selectionPool.length)
+  ];
+
+  imageElement.src = safeUrl(selectedImage);
+
+  try {
+    localStorage.setItem(storageKey, selectedImage);
+  } catch (error) {
+    // The image still works when localStorage is unavailable.
+  }
+}
+
+
+/* =========================================================
    PROFILE
 ========================================================= */
 
 function renderProfile() {
   const profile = state.profile;
 
-  document.title = `${profile.name} | AI/ML Portfolio`;
+  document.title = `${profile.name} | ${profile.title || "AI/ML Portfolio"}`;
+
+  renderRandomHeroImage(profile);
 
   document.getElementById("aboutText").textContent = profile.about;
 
@@ -87,7 +150,7 @@ function renderProfile() {
     profile.stats
       .map(
         stat => `
-          <div class="col-6 col-lg-3">
+          <div class="col-6 col-md-4 col-xl">
             <div class="stat-card">
               <div class="stat-value">
                 ${escapeHtml(stat.value)}

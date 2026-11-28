@@ -1,5 +1,20 @@
 [
   {
+    "role": "AI Engineer",
+    "organization": "Directorate General of Information Systems (DGIS), Indian Army · Delhi",
+    "period": "Aug 2026 - Nov 2026",
+    "description": "Contributed to developing an AI-powered chatbot integrating Natural Language-to-SQL (NL2SQL) for querying structured databases and Retrieval-Augmented Generation (RAG) for document-grounded question answering. Also developed time-series forecasting and predictive models to derive actionable insights from historical data.",
+    "tags": [
+      "AI Engineering",
+      "Large Language Models",
+      "NL2SQL",
+      "Retrieval-Augmented Generation",
+      "RAG",
+      "Time-Series Forecasting",
+      "Predictive Analytics"
+    ]
+  },
+  {
     "role": "Teaching Assistant \u2014 AI & ML",
     "organization": "Vishlesan i-Hub, IIT Patna",
     "period": "Aug 2025 \u2013 Present",

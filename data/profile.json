@@ -1,10 +1,10 @@
 {
   "name": "Aashik Arun Bobade",
-  "title": "AI/ML Engineer \u00b7 Data Scientist \u00b7 Deep Learning \u00b7 GenAI",
-  "about": "I am a data and AI professional focused on turning raw data into useful intelligent systems. My work spans machine learning, deep learning, generative AI, LLM fine-tuning, MLOps and practical software engineering. I enjoy working end-to-end: understanding the problem, preparing the data, building the model, evaluating it rigorously and taking it toward production.",
+  "title": "AI/ML Engineer · Data Scientist · LLMs · RAG · Generative AI",
+  "about": "I am an AI/ML and Data Science professional focused on building intelligent, data-driven systems that solve real-world problems. With an academic background in Data Science and Electronics Engineering, my interests span Machine Learning, Deep Learning, Natural Language Processing, Large Language Models and Generative AI. Most recently, I worked as an AI Engineer with the Directorate General of Information Systems (DGIS), Indian Army, where I contributed to developing an AI-powered chatbot integrating NL2SQL for structured database querying and RAG for document-grounded question answering. I also developed time-series forecasting and predictive models to derive actionable insights from historical data. Beyond engineering, I have been actively involved in teaching, mentoring and academic coordination through roles with IIT Madras, NPTEL, IIT Ropar, IIT Patna and other academic institutions.",
   "location": "India",
   "availability": "Open to AI/ML, Data Science & AI Engineering opportunities",
-  "educationHeadline": "BS in Data Science & Applications \u00b7 B.Tech in Electronics",
+  "educationHeadline": "BS in Data Science & Applications · B.Tech in Electronics",
   "email": "replace-with-your-email@example.com",
   "social": [
     {
@@ -25,42 +25,51 @@
   ],
   "quickProfile": [
     {
-      "label": "Focus",
-      "value": "AI/ML \u00b7 Data Science \u00b7 GenAI"
+      "label": "Core Focus",
+      "value": "AI/ML · Data Science · Generative AI"
     },
     {
-      "label": "Languages",
-      "value": "Python \u00b7 SQL \u00b7 C/C++ \u00b7 Java \u00b7 Shell"
+      "label": "LLM Engineering",
+      "value": "LLMs · RAG · NL2SQL · NLP"
     },
     {
-      "label": "Core stack",
-      "value": "PyTorch \u00b7 Scikit-learn \u00b7 Transformers \u00b7 TensorFlow"
+      "label": "Programming",
+      "value": "Python · SQL · C/C++ · Java · Shell"
     },
     {
-      "label": "Cloud & DevOps",
-      "value": "GCP \u00b7 Docker \u00b7 Kubernetes \u00b7 MLflow \u00b7 DVC"
+      "label": "AI / ML Stack",
+      "value": "PyTorch · Scikit-learn · TensorFlow · Transformers"
     },
     {
-      "label": "Web",
-      "value": "Flask \u00b7 FastAPI \u00b7 Django \u00b7 Bootstrap"
+      "label": "Cloud & MLOps",
+      "value": "GCP · Docker · Kubernetes · MLflow · DVC"
     }
   ],
   "stats": [
     {
-    "value": "IIT Madras",
-    "label": "BS in Data Science & Applications"
+      "value": "AI Engineer",
+      "label": "DGIS · Indian Army"
     },
     {
-    "value": "AI/ML",
-    "label": "Data Science · Machine Learning · Deep Learning"
+      "value": "IIT Madras",
+      "label": "BS in Data Science & Applications"
     },
     {
-    "value": "B.Tech",
-    "label": "Electronics Engineering"
+      "value": "AI/ML",
+      "label": "Data Science · Machine Learning · Deep Learning"
     },
     {
-    "value": "3+",
-    "label": "Years of Teaching & TA Experience"
+      "value": "B.Tech",
+      "label": "Electronics Engineering"
+    },
+    {
+      "value": "3+",
+      "label": "Years of Teaching & TA Experience"
     }
+  ],
+  "heroImages": [
+    "assets/images/Aashik Arun Bobade 1.jpeg",
+    "assets/images/Aashik Arun Bobade 2.jpeg",
+    "assets/images/Aashik Arun Bobade 3.jpeg"
   ]
 }

@@ -27,15 +27,15 @@
     "name": "Deep Learning & GenAI",
     "icon": "bi-stars",
     "skills": [
+      "RAG",
+      "LLMs",
       "PyTorch",
       "TensorFlow",
       "Transformers",
       "Hugging Face",
       "PEFT",
       "QLoRA",
-      "LoRA",
-      "LLMs",
-      "RAG"
+      "LoRA"
     ]
   },
   {
