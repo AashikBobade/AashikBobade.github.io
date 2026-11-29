@@ -117,14 +117,16 @@
     "year": 2023,
     "category": "Deep Learning",
     "description": "Online non-credit course covering neural networks and deep learning fundamentals, authorized by DeepLearning.AI and offered through Coursera.",
-    "certificate": "assets/documents/certificates/coursera/coursera-neural-networks-and-deep-learning.pdf",
     "skills": [
       "Neural Networks",
       "Deep Learning",
       "Machine Learning"
     ],
     "verificationId": "WV5NBG4W8NXA",
-    "verificationUrl": "https://coursera.org/verify/WV5NBG4W8NXA"
+    "verificationUrl": "https://coursera.org/verify/WV5NBG4W8NXA",
+    "previewPages": [
+      "assets/documents/previews/neural-networks-and-deep-learning-14925eb2/page-001.webp"
+    ]
   },
   {
     "name": "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
@@ -132,7 +134,6 @@
     "year": 2023,
     "category": "Deep Learning",
     "description": "Online non-credit course covering hyperparameter tuning, regularization and optimization techniques for improving deep neural networks.",
-    "certificate": "assets/documents/certificates/coursera/coursera-improving-deep-neural-networks.pdf",
     "skills": [
       "Deep Learning",
       "Hyperparameter Tuning",
@@ -140,7 +141,10 @@
       "Optimization"
     ],
     "verificationId": "3ED8FSTGYFA5",
-    "verificationUrl": "https://coursera.org/verify/3ED8FSTGYFA5"
+    "verificationUrl": "https://coursera.org/verify/3ED8FSTGYFA5",
+    "previewPages": [
+      "assets/documents/previews/improving-deep-neural-networks-hyperparameter-tuning-regularization-and-optimization-41bcc484/page-001.webp"
+    ]
   },
   {
     "name": "Data Analysis and Visualization",
@@ -148,138 +152,148 @@
     "year": 2023,
     "category": "Data Science",
     "description": "Online non-credit course covering data analysis and visualization, authorized by the University at Buffalo and offered through Coursera.",
-    "certificate": "assets/documents/certificates/coursera/coursera-data-analysis-and-visualization.pdf",
     "skills": [
       "Data Analysis",
       "Data Visualization"
     ],
     "verificationId": "2GPCNF8Z8A4W",
-    "verificationUrl": "https://coursera.org/verify/2GPCNF8Z8A4W"
+    "verificationUrl": "https://coursera.org/verify/2GPCNF8Z8A4W",
+    "previewPages": [
+      "assets/documents/previews/data-analysis-and-visualization-4413683f/page-001.webp"
+    ]
   },
-
   {
     "name": "Data Science Ethics",
     "provider": "University of Michigan · Coursera",
     "year": 2023,
     "category": "Data Science",
     "description": "Online non-credit course on ethical considerations and responsible practices in data science.",
-    "certificate": "assets/documents/certificates/coursera/coursera-data-science-ethics.pdf",
     "skills": [
       "Data Science Ethics",
       "Responsible AI"
     ],
     "verificationId": "9QUW5JP29J3Y",
-    "verificationUrl": "https://coursera.org/verify/9QUW5JP29J3Y"
+    "verificationUrl": "https://coursera.org/verify/9QUW5JP29J3Y",
+    "previewPages": [
+      "assets/documents/previews/data-science-ethics-8dbd126d/page-001.webp"
+    ]
   },
-
   {
     "name": "Data-Driven Process Improvement",
     "provider": "University at Buffalo, The State University of New York · Coursera",
     "year": 2023,
     "category": "Data Science",
     "description": "Online non-credit course focused on applying data-driven approaches to process improvement.",
-    "certificate": "assets/documents/certificates/coursera/coursera-data-driven-process-improvement.pdf",
     "skills": [
       "Data Analysis",
       "Process Improvement",
       "Data-Driven Decision Making"
     ],
     "verificationId": "SH5ZEKZX5H2N",
-    "verificationUrl": "https://coursera.org/verify/SH5ZEKZX5H2N"
+    "verificationUrl": "https://coursera.org/verify/SH5ZEKZX5H2N",
+    "previewPages": [
+      "assets/documents/previews/data-driven-process-improvement-7e3de277/page-001.webp"
+    ]
   },
-
   {
     "name": "Entrepreneurship I: Laying the Foundation",
     "provider": "University of Illinois at Urbana-Champaign · Coursera",
     "year": 2023,
     "category": "Entrepreneurship",
     "description": "Online non-credit course covering foundational concepts in entrepreneurship.",
-    "certificate": "assets/documents/certificates/coursera/coursera-entrepreneurship-i-laying-the-foundation.pdf",
     "skills": [
       "Entrepreneurship",
       "Business Foundations"
     ],
     "verificationId": "5E2C994RKXZK",
-    "verificationUrl": "https://coursera.org/verify/5E2C994RKXZK"
+    "verificationUrl": "https://coursera.org/verify/5E2C994RKXZK",
+    "previewPages": [
+      "assets/documents/previews/entrepreneurship-i-laying-the-foundation-add2f610/page-001.webp"
+    ]
   },
-
   {
     "name": "Entrepreneurship II: Preparing for Launch",
     "provider": "University of Illinois at Urbana-Champaign · Coursera",
     "year": 2023,
     "category": "Entrepreneurship",
     "description": "Online non-credit course focused on preparing entrepreneurial ideas and ventures for launch.",
-    "certificate": "assets/documents/certificates/coursera/coursera-entrepreneurship-ii-preparing-for-launch.pdf",
     "skills": [
       "Entrepreneurship",
       "Business Strategy",
       "Venture Development"
     ],
     "verificationId": "GAFACQXZ9WTN",
-    "verificationUrl": "https://coursera.org/verify/GAFACQXZ9WTN"
+    "verificationUrl": "https://coursera.org/verify/GAFACQXZ9WTN",
+    "previewPages": [
+      "assets/documents/previews/entrepreneurship-ii-preparing-for-launch-5d41ddb4/page-001.webp"
+    ]
   },
-
   {
     "name": "Brand New Brand",
     "provider": "California Institute of the Arts · Coursera",
     "year": 2023,
     "category": "Design",
     "description": "Online non-credit course covering foundational concepts in brand development and visual identity.",
-    "certificate": "assets/documents/certificates/coursera/coursera-brand-new-brand.pdf",
     "skills": [
       "Branding",
       "Visual Identity",
       "Graphic Design"
     ],
     "verificationId": "QYN4PRAPBY3A",
-    "verificationUrl": "https://coursera.org/verify/QYN4PRAPBY3A"
+    "verificationUrl": "https://coursera.org/verify/QYN4PRAPBY3A",
+    "previewPages": [
+      "assets/documents/previews/brand-new-brand-80e13a32/page-001.webp"
+    ]
   },
-
   {
     "name": "Fundamentals of Graphic Design",
     "provider": "California Institute of the Arts · Coursera",
     "year": 2023,
     "category": "Design",
     "description": "Online non-credit course covering fundamental principles and concepts of graphic design.",
-    "certificate": "assets/documents/certificates/coursera/coursera-fundamentals-of-graphic-design.pdf",
     "skills": [
       "Graphic Design",
       "Design Principles",
       "Visual Communication"
     ],
     "verificationId": "K55W7KE583JX",
-    "verificationUrl": "https://coursera.org/verify/K55W7KE583JX"
+    "verificationUrl": "https://coursera.org/verify/K55W7KE583JX",
+    "previewPages": [
+      "assets/documents/previews/fundamentals-of-graphic-design-91d1531f/page-001.webp"
+    ]
   },
-
   {
     "name": "Introduction to Imagemaking",
     "provider": "California Institute of the Arts · Coursera",
     "year": 2023,
     "category": "Design",
     "description": "Online non-credit course introducing fundamental concepts and techniques in imagemaking.",
-    "certificate": "assets/documents/certificates/coursera/coursera-introduction-to-imagemaking.pdf",
     "skills": [
       "Imagemaking",
       "Graphic Design",
       "Visual Communication"
     ],
     "verificationId": "YHRH5Z8XP7T8",
-    "verificationUrl": "https://coursera.org/verify/YHRH5Z8XP7T8"
+    "verificationUrl": "https://coursera.org/verify/YHRH5Z8XP7T8",
+    "previewPages": [
+      "assets/documents/previews/introduction-to-imagemaking-17a7e41e/page-001.webp"
+    ]
   },
-
   {
     "name": "Introduction to Typography",
     "provider": "California Institute of the Arts · Coursera",
     "year": 2023,
     "category": "Design",
     "description": "Online non-credit course introducing fundamental principles of typography and type design.",
-    "certificate": "assets/documents/certificates/coursera/coursera-introduction-to-typography.pdf",
     "skills": [
       "Typography",
       "Graphic Design",
       "Visual Communication"
     ],
     "verificationId": "YNBDWEFYL7VH",
-    "verificationUrl": "https://coursera.org/verify/YNBDWEFYL7VH"
+    "verificationUrl": "https://coursera.org/verify/YNBDWEFYL7VH",
+    "previewPages": [
+      "assets/documents/previews/introduction-to-typography-01451e60/page-001.webp"
+    ]
   }
 ]

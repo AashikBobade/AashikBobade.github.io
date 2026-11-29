@@ -1,0 +1,13 @@
+# Local-only original documents (except the deliberately public clean resume,
+# which remains at assets/documents/AashikArunBobadeResume.pdf)
+private-documents/
+scripts/documents.local.json
+
+# Python virtual environments and generated cache files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# macOS Finder metadata
+.DS_Store

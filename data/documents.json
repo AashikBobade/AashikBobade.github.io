@@ -4,8 +4,11 @@
     "category": "Resume",
     "description": "Current professional resume.",
     "type": "pdf",
-    "file": "assets/documents/AashikArunBobadeResume.pdf",
     "thumbnail": "assets/images/certificates/certificate-placeholder.svg",
-    "downloadName": "Aashik_Bobade_Resume.pdf"
+    "downloadName": "Aashik_Bobade_Resume.pdf",
+    "previewPages": [
+      "assets/documents/previews/resume-0db81597/page-001.webp",
+      "assets/documents/previews/resume-0db81597/page-002.webp"
+    ]
   }
 ]

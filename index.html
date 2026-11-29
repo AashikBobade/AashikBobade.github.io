@@ -750,7 +750,7 @@
 
 
   <!-- =========================================================
-       DOCUMENT VIEWER MODAL
+       WATERMARKED DOCUMENT VIEWER
   ========================================================== -->
 
   <div
@@ -760,30 +760,13 @@
     aria-labelledby="documentModalTitle"
     aria-hidden="true"
   >
-
-    <div
-      class="modal-dialog modal-xl modal-dialog-centered
-             modal-dialog-scrollable"
-    >
-
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content document-modal">
 
         <div class="modal-header">
-
-          <div>
-
-            <h5
-              class="modal-title mb-1"
-              id="documentModalTitle"
-            >
-              Document preview
-            </h5>
-
-            <div
-              class="small text-secondary"
-              id="documentModalSubtitle"
-            ></div>
-
+          <div class="document-modal-heading">
+            <h5 class="modal-title mb-1" id="documentModalTitle">Document preview</h5>
+            <div class="small text-secondary" id="documentModalSubtitle"></div>
           </div>
 
           <button
@@ -793,57 +776,28 @@
             aria-label="Close preview"
             title="Close preview"
           >
-            <i class="bi bi-x-lg"></i>
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
           </button>
-
         </div>
 
         <div class="modal-body p-0">
-
-          <div
-            id="documentViewer"
-            class="document-viewer d-flex align-items-center justify-content-center"
-          >
-
-            <div
-              class="spinner-border text-primary"
-              role="status"
-              aria-label="Loading"
-            ></div>
-
+          <div id="documentViewer" class="document-viewer">
+            <div class="document-viewer-loading" role="status" aria-live="polite">
+              <span class="spinner-border text-primary" aria-hidden="true"></span>
+              <span>Preparing watermarked preview…</span>
+            </div>
           </div>
-
         </div>
 
-        <div class="modal-footer">
-
-          <a
-            id="documentOpenLink"
-            class="btn btn-outline-secondary rounded-pill"
-            href="#"
-            target="_blank"
-            rel="noopener"
-          >
-            <i class="bi bi-box-arrow-up-right me-2"></i>
-            Open Original
-          </a>
-
-          <a
-            id="documentDownloadLink"
-            class="btn btn-primary rounded-pill"
-            href="#"
-            download
-          >
-            <i class="bi bi-download me-2"></i>
-            Download
-          </a>
-
+        <div class="modal-footer document-modal-footer">
+          <span class="document-watermark-notice">
+            <i class="bi bi-shield-check me-2" aria-hidden="true"></i>
+            Watermarked portfolio copy · Shared for professional review
+          </span>
         </div>
 
       </div>
-
     </div>
-
   </div>
 
 

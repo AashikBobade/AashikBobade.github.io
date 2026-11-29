@@ -486,168 +486,202 @@ a{
 }
 
 /* =========================================================
-   DOCUMENT MODAL / VIEWER
+   WATERMARKED DOCUMENT MODAL / VIEWER
 ========================================================= */
 
-.document-modal {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
+.document-modal{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden
 }
 
-/* ---------------------------------------------------------
-   MODAL HEADER
---------------------------------------------------------- */
-
-.document-modal .modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-
-  padding: 1.25rem;
-
-  background: var(--surface);
-  color: var(--text);
-  border-bottom: 1px solid var(--border);
+.document-modal .modal-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1.1rem 1.25rem;
+  background:var(--surface);
+  border-bottom:1px solid var(--border)
 }
 
-.document-modal .modal-header > div:first-child {
-  flex: 1;
-  min-width: 0;
+.document-modal-heading{
+  flex:1;
+  min-width:0
 }
 
-.document-modal .modal-title {
-  color: var(--text);
-  font-weight: 700;
+.document-modal .modal-title{
+  color:var(--text);
+  font-weight:700
 }
 
-.document-modal .modal-header .text-secondary {
-  color: var(--muted) !important;
+.document-modal .modal-header .text-secondary{
+  color:var(--muted)!important
 }
 
-/* ---------------------------------------------------------
-   CLOSE BUTTON
---------------------------------------------------------- */
-
-.document-modal-close {
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
-
-  display: inline-grid;
-  place-items: center;
-
-  margin-left: auto;
-  padding: 0;
-
-  background: var(--surface-2);
-  color: var(--text);
-
-  border: 1px solid var(--border);
-  border-radius: 50%;
-
-  font-size: 1rem;
-  cursor: pointer;
-  opacity: .9;
-
+.document-modal-close{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  margin:0 0 0 auto;
+  padding:0;
+  background:var(--surface-2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:50%;
+  font-size:1rem;
+  cursor:pointer;
+  opacity:.9;
   transition:
     background .2s ease,
     color .2s ease,
     border-color .2s ease,
     transform .2s ease,
-    opacity .2s ease;
+    opacity .2s ease
 }
 
-.document-modal-close:hover {
-  background: rgba(99, 91, 255, .12);
-  color: var(--primary);
-  border-color: var(--primary);
-
-  opacity: 1;
-  transform: rotate(90deg);
+.document-modal-close:hover{
+  background:rgba(99,91,255,.12);
+  color:var(--primary);
+  border-color:var(--primary);
+  opacity:1;
+  transform:rotate(90deg)
 }
 
-.document-modal-close:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 .2rem rgba(99, 91, 255, .2);
+.document-modal-close:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 .2rem rgba(99,91,255,.2)
 }
 
-.document-modal-close i {
-  pointer-events: none;
+.document-modal-close i{
+  pointer-events:none
 }
 
-/* ---------------------------------------------------------
-   DOCUMENT VIEWER
---------------------------------------------------------- */
-
-.document-viewer {
-  min-height: 72vh;
-  background: var(--surface-2);
+.document-viewer{
+  position:relative;
+  width:100%;
+  max-height:min(76vh,900px);
+  min-height:55vh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:1.25rem;
+  background:var(--surface-2)
 }
 
-.document-viewer iframe {
-  display: block;
-  width: 100%;
-  height: 72vh;
-  border: 0;
-  background: var(--surface-2);
+.document-preview-stack{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1.25rem;
+  width:100%;
+  max-width:100%
 }
 
-.document-viewer img {
-  display: block;
-  max-width: 100%;
-  max-height: 72vh;
-  object-fit: contain;
+.document-preview-page{
+  position:relative;
+  width:min(100%,900px);
+  margin:0;
+  padding:.6rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  box-shadow:0 10px 35px rgba(0,0,0,.16);
+  user-select:none;
+  -webkit-user-select:none
 }
 
-/* ---------------------------------------------------------
-   MODAL FOOTER
---------------------------------------------------------- */
-
-.document-modal .modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: .5rem;
-
-  padding: 1rem 1.25rem;
-
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+.document-preview-page img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  -webkit-user-select:none
 }
 
-/* ---------------------------------------------------------
-   RESPONSIVE
---------------------------------------------------------- */
+.document-preview-page figcaption{
+  padding:.55rem .35rem .1rem;
+  color:var(--muted);
+  text-align:center;
+  font-size:.75rem;
+  letter-spacing:.02em
+}
 
-@media (max-width: 575.98px) {
+.document-viewer-loading,
+.document-viewer-message,
+.document-page-error{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.75rem;
+  min-height:45vh;
+  padding:2rem;
+  color:var(--muted);
+  text-align:center
+}
 
-  .document-modal .modal-header {
-    padding: 1rem;
+.document-viewer-message i,
+.document-page-error i{
+  color:var(--primary);
+  font-size:2rem
+}
+
+.document-viewer-message strong{
+  color:var(--text)
+}
+
+.document-modal-footer{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  padding:.85rem 1.25rem;
+  background:var(--surface);
+  border-top:1px solid var(--border)
+}
+
+.document-watermark-notice{
+  display:inline-flex;
+  align-items:center;
+  color:var(--muted);
+  font-size:.78rem
+}
+
+.document-watermark-notice i{
+  color:var(--primary)
+}
+
+@media(max-width:575.98px){
+  .document-modal .modal-header{
+    padding:.9rem 1rem
   }
 
-  .document-modal-close {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
+  .document-modal-close{
+    flex-basis:36px;
+    width:36px;
+    height:36px
   }
 
-  .document-viewer {
-    min-height: 65vh;
+  .document-viewer{
+    max-height:72vh;
+    min-height:50vh;
+    padding:.6rem
   }
 
-  .document-viewer iframe {
-    height: 65vh;
+  .document-preview-page{
+    padding:.3rem
   }
 
-  .document-modal .modal-footer {
-    padding: .85rem 1rem;
-    flex-wrap: wrap;
+  .document-modal-footer{
+    padding:.75rem 1rem
   }
-
 }
 
 /* =========================================================

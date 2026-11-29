@@ -15,9 +15,9 @@
     ]
   },
   {
-    "role": "Teaching Assistant \u2014 AI & ML",
+    "role": "Teaching Assistant — AI & ML",
     "organization": "Vishlesan i-Hub, IIT Patna",
-    "period": "Aug 2025 \u2013 Present",
+    "period": "Aug 2025 – Present",
     "description": "Support teaching and learner enablement for AI and machine learning coursework, helping bridge theory and implementation.",
     "tags": [
       "AI",
@@ -42,43 +42,55 @@
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jul-Oct 2022",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc22-cs123.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-discrete-mathematics-7e2909d9/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jul-Oct 2023",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc23-cs109.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-discrete-mathematics-65571e65/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jan-Apr 2024",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs58.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-discrete-mathematics-6997939e/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Deep Learning · IIT Ropar",
         "period": "Jul-Oct 2024",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs114.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-deep-learning-iit-ropar-17e8e777/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Deep Learning · IIT Ropar",
         "period": "Jan-Apr 2025",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs21.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-deep-learning-iit-ropar-0d5afb50/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — The Joy of Computing using Python",
         "period": "Jul-Oct 2025",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs103.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-the-joy-of-computing-using-python-f1c2ac58/page-001.webp"
+        ]
       }
     ]
   },
   {
-    "role": "Teaching Assistant \u2014 Machine Learning",
+    "role": "Teaching Assistant — Machine Learning",
     "organization": "Department of Computer Science, IIT Ropar",
     "period": "Aug 2024",
     "description": "Supported CS503 Machine Learning through learner assistance, technical guidance and academic support.",
@@ -89,7 +101,7 @@
     ]
   },
   {
-    "role": "Head TA \u2014 Joy of Programming",
+    "role": "Head TA — Joy of Programming",
     "organization": "JK Lakshmipat University, Jaipur",
     "period": "Sep 2024",
     "description": "Led teaching-assistance activities for programming-focused learning, coordination and learner support.",
@@ -111,17 +123,19 @@
       "Problem Solving"
     ],
     "documents": [
-    {
-      "title": "Teaching Assistant Certificate — C Programming Lab",
-      "file": "assets/documents/teaching/IIT-Madras-C-Programming-Lab-TA-Certificate.jpg",
-      "type": "image"
-    }
-  ]
+      {
+        "title": "Teaching Assistant Certificate — C Programming Lab",
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-certificate-c-programming-lab-b90be4ad/page-001.webp"
+        ]
+      }
+    ]
   },
   {
     "role": "Research Intern — Social Network and Computational Mathematics",
     "organization": "Indian Institute of Technology Ropar · Department of Computer Science & Engineering",
-    "period": "May 2022 \u2014 Jul 2022",
+    "period": "May 2022 — Jul 2022",
     "description": "Explored applications of Linear Algebra, Group Theory and Cryptography, including RSA, as part of a research internship. Also contributed to organizing CODE-O-LYMPICS, a competitive programming hackathon, supporting logistics and evaluation.",
     "tags": [
       "Research",
@@ -133,10 +147,12 @@
     ],
     "documents": [
       {
-      "title": "Research Internship Certificate",
-      "file": "assets/documents/internships/Aashik Arun (CSE).pdf",
-      "type": "pdf"
-    }
-  ]
+        "title": "Research Internship Certificate",
+        "type": "pdf",
+        "previewPages": [
+          "assets/documents/previews/research-internship-certificate-653dc8dd/page-001.webp"
+        ]
+      }
+    ]
   }
 ]

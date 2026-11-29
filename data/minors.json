@@ -19,11 +19,13 @@
         "name": "Mathematical Foundations of Generative AI"
       }
     ],
-    "certificate": "assets/documents/education/minors/minor-generative-ai.pdf",
     "skills": [
       "Generative AI",
       "Large Language Models",
       "Deep Learning"
+    ],
+    "previewPages": [
+      "assets/documents/previews/minor-in-generative-ai-1f153844/page-001.webp"
     ]
   },
   {
@@ -46,11 +48,13 @@
         "name": "Game Theory and Strategy"
       }
     ],
-    "certificate": "assets/documents/education/minors/minor-economics-and-finance.pdf",
     "skills": [
       "Finance",
       "Economics",
       "Game Theory"
+    ],
+    "previewPages": [
+      "assets/documents/previews/minor-in-economics-and-finance-fe66ee3e/page-001.webp"
     ]
   }
 ]

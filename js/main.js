@@ -414,14 +414,14 @@ function renderMinors() {
 
                 <!-- Certificate -->
                 ${
-                  minor.certificate
+                  minor.previewPages && minor.previewPages.length
                     ? `
                       <button
                         type="button"
                         class="btn btn-primary rounded-pill view-minor-certificate"
                         data-title="${escapeHtml(minor.name)}"
                         data-provider="${escapeHtml(minor.provider)}"
-                        data-file="${safeUrl(minor.certificate)}"
+                        data-preview-pages="${escapeHtml(JSON.stringify(minor.previewPages || []))}"
                         data-type="pdf"
                       >
 
@@ -462,7 +462,7 @@ function bindMinorCertificateButtons() {
         openDocumentViewer({
           title: button.dataset.title,
           subtitle: button.dataset.provider,
-          file: button.dataset.file,
+          previewPages: button.dataset.previewPages,
           type: button.dataset.type
         });
 
@@ -546,7 +546,7 @@ function renderExperience() {
                                   class="btn btn-sm btn-outline-primary rounded-pill view-experience-document"
                                   data-title="${escapeHtml(document.title)}"
                                   data-subtitle="${escapeHtml(document.period || "")}"
-                                  data-file="${safeUrl(document.file)}"
+                                  data-preview-pages="${escapeHtml(JSON.stringify(document.previewPages || []))}"
                                   data-type="${escapeHtml(
                                     document.type || "pdf"
                                   )}"
@@ -597,7 +597,7 @@ function bindExperienceDocumentButtons() {
         openDocumentViewer({
           title: button.dataset.title,
           subtitle: button.dataset.subtitle,
-          file: button.dataset.file,
+          previewPages: button.dataset.previewPages,
           type: button.dataset.type
         });
 
@@ -1029,7 +1029,7 @@ function renderCertifications() {
 
                 <!-- Certification actions -->
                 ${
-                  certification.certificate ||
+                  (certification.previewPages && certification.previewPages.length) ||
                   certification.verificationUrl
                     ? `
                       <div
@@ -1037,7 +1037,7 @@ function renderCertifications() {
                       >
 
                         ${
-                          certification.certificate
+                          certification.previewPages && certification.previewPages.length
                             ? `
                               <button
                                 type="button"
@@ -1048,9 +1048,7 @@ function renderCertifications() {
                                 data-provider="${escapeHtml(
                                   certification.provider
                                 )}"
-                                data-file="${safeUrl(
-                                  certification.certificate
-                                )}"
+                                data-preview-pages="${escapeHtml(JSON.stringify(certification.previewPages || []))}"
                                 title="View certificate"
                               >
                                 <i class="bi bi-eye me-1"></i>
@@ -1122,7 +1120,7 @@ function bindCertificateViewButtons() {
         openDocumentViewer({
           title: button.dataset.title,
           subtitle: button.dataset.provider,
-          file: button.dataset.file,
+          previewPages: button.dataset.previewPages,
           type: "pdf"
         });
       });
@@ -1328,7 +1326,7 @@ function renderWorkshops() {
 
                 <!-- Certificate action -->
                 ${
-                  workshop.certificate
+                  workshop.previewPages && workshop.previewPages.length
                     ? `
                       <div class="mt-3">
 
@@ -1341,9 +1339,7 @@ function renderWorkshops() {
                           data-provider="${escapeHtml(
                             workshop.provider
                           )}"
-                          data-file="${safeUrl(
-                            workshop.certificate
-                          )}"
+                          data-preview-pages="${escapeHtml(JSON.stringify(workshop.previewPages || []))}"
                           data-type="pdf"
                         >
 
@@ -1393,7 +1389,7 @@ function bindWorkshopCertificateButtons() {
         openDocumentViewer({
           title: button.dataset.title,
           subtitle: button.dataset.provider,
-          file: button.dataset.file,
+          previewPages: button.dataset.previewPages,
           type: button.dataset.type
         });
 
@@ -1737,7 +1733,7 @@ function renderDocuments() {
                       class="btn btn-sm btn-primary rounded-pill view-document"
                       data-title="${escapeHtml(documentItem.title)}"
                       data-subtitle="${escapeHtml(documentItem.category)}"
-                      data-file="${safeUrl(documentItem.file)}"
+                      data-preview-pages="${escapeHtml(JSON.stringify(documentItem.previewPages || []))}"
                       data-type="${escapeHtml(documentItem.type)}"
                     >
                       <i class="bi bi-eye me-1"></i>
@@ -1763,7 +1759,7 @@ function renderDocuments() {
 
 
 /* =========================================================
-   DOCUMENT VIEWER
+   WATERMARKED DOCUMENT VIEWER
 ========================================================= */
 
 function bindDocumentButtons() {
@@ -1776,58 +1772,95 @@ function bindDocumentButtons() {
     });
 }
 
+function normalizePreviewPages(value) {
+  let pages = value;
 
-function openDocumentViewer({
-  title,
-  subtitle,
-  file,
-  type
-}) {
-  const modal = bootstrap.Modal.getOrCreateInstance(
-    document.getElementById("documentModal")
-  );
-
-  document.getElementById("documentModalTitle").textContent =
-    title;
-
-  document.getElementById("documentModalSubtitle").textContent =
-    subtitle;
-
-  document.getElementById("documentViewer").innerHTML = `
-    <div
-      class="spinner-border text-primary"
-      role="status"
-      aria-label="Loading"
-    ></div>
-  `;
-
-  document.getElementById("documentOpenLink").href =
-    file;
-
-  document.getElementById("documentDownloadLink").href =
-    file;
-
-  setTimeout(() => {
-    if (type === "image") {
-      document.getElementById("documentViewer").innerHTML = `
-        <img
-          src="${safeUrl(file)}"
-          alt="${escapeHtml(title)}"
-        >
-      `;
-    } else {
-      document.getElementById("documentViewer").innerHTML = `
-        <iframe
-          src="${safeUrl(file)}#toolbar=1&navpanes=0"
-          title="${escapeHtml(title)}"
-        ></iframe>
-      `;
+  if (typeof pages === "string") {
+    try {
+      pages = JSON.parse(pages);
+    } catch (error) {
+      console.error("Invalid document preview page list:", error);
+      return [];
     }
-  }, 100);
+  }
 
-  modal.show();
+  if (!Array.isArray(pages)) {
+    return [];
+  }
+
+  return pages.filter(page =>
+    typeof page === "string" &&
+    page.startsWith("assets/documents/previews/") &&
+    !page.startsWith("//") &&
+    !page.includes("..")
+  );
 }
 
+function openDocumentViewer({
+  title = "Document preview",
+  subtitle = "",
+  previewPages = []
+}) {
+  const modalElement = document.getElementById("documentModal");
+  const viewer = document.getElementById("documentViewer");
+  const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+  const pages = normalizePreviewPages(previewPages);
+
+  document.getElementById("documentModalTitle").textContent = title;
+  document.getElementById("documentModalSubtitle").textContent = subtitle;
+  viewer.innerHTML = "";
+  viewer.scrollTop = 0;
+
+  if (!pages.length) {
+    const message = document.createElement("div");
+    message.className = "document-viewer-message";
+    message.innerHTML = `
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+      <strong>Watermarked preview not available</strong>
+      <span>This document has not been processed yet. Run the local watermarking script and publish its generated preview pages.</span>
+    `;
+    viewer.appendChild(message);
+    modal.show();
+    return;
+  }
+
+  const stack = document.createElement("div");
+  stack.className = "document-preview-stack";
+  stack.addEventListener("contextmenu", event => event.preventDefault());
+  stack.addEventListener("dragstart", event => event.preventDefault());
+
+  pages.forEach((pagePath, index) => {
+    const figure = document.createElement("figure");
+    figure.className = "document-preview-page";
+
+    const image = document.createElement("img");
+    image.src = safeUrl(pagePath);
+    image.alt = `${title} — page ${index + 1} of ${pages.length}`;
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.draggable = false;
+
+    image.addEventListener("error", () => {
+      figure.classList.add("is-broken");
+      figure.innerHTML = `
+        <div class="document-page-error">
+          <i class="bi bi-image-alt" aria-hidden="true"></i>
+          <span>Preview page ${index + 1} could not be loaded.</span>
+        </div>
+      `;
+    }, { once: true });
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = `Page ${index + 1} of ${pages.length} · Watermarked portfolio copy`;
+
+    figure.appendChild(image);
+    figure.appendChild(caption);
+    stack.appendChild(figure);
+  });
+
+  viewer.appendChild(stack);
+  modal.show();
+}
 
 /* =========================================================
    CERTIFICATE / UI TOAST
