@@ -15,6 +15,21 @@
     ]
   },
   {
+    "role": "Odin — Writer",
+    "organization": "Mercor · Part-time Contract · Remote",
+    "period": "18 Oct 2026 – 28 Nov 2026",
+    "description": "Contributed to a research project supporting a leading AI lab in benchmarking and improving advanced language models. Created structured research questions, answers and evaluation resources, as well as screen-recorded walkthroughs demonstrating task workflows carried out on macOS. Developed a data-analysis workaround and clearly explained the analytical approach, including the purpose, relevance and interpretation of key metrics.",
+    "tags": [
+      "LLM Benchmarking",
+      "Research & Evaluation",
+      "Data Analysis",
+      "Analytical Problem-Solving",
+      "Evaluation Metrics",
+      "Technical Communication",
+      "Screen-Recorded Demonstrations"
+    ]
+  },
+  {
     "role": "Teaching Assistant — AI & ML",
     "organization": "Vishlesan i-Hub, IIT Patna",
     "period": "Aug 2025 – Present",
@@ -42,50 +57,38 @@
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jul-Oct 2022",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-discrete-mathematics-7e2909d9/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc22-cs123.jpg",
+        "type": "image"
       },
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jul-Oct 2023",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-discrete-mathematics-65571e65/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc23-cs109.jpg",
+        "type": "image"
       },
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jan-Apr 2024",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-discrete-mathematics-6997939e/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs58.jpg",
+        "type": "image"
       },
       {
         "title": "Teaching Assistant — Deep Learning · IIT Ropar",
         "period": "Jul-Oct 2024",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-deep-learning-iit-ropar-17e8e777/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs114.jpg",
+        "type": "image"
       },
       {
         "title": "Teaching Assistant — Deep Learning · IIT Ropar",
         "period": "Jan-Apr 2025",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-deep-learning-iit-ropar-0d5afb50/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs21.jpg",
+        "type": "image"
       },
       {
         "title": "Teaching Assistant — The Joy of Computing using Python",
         "period": "Jul-Oct 2025",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-the-joy-of-computing-using-python-f1c2ac58/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs103.jpg",
+        "type": "image"
       }
     ]
   },
@@ -125,10 +128,8 @@
     "documents": [
       {
         "title": "Teaching Assistant Certificate — C Programming Lab",
-        "type": "image",
-        "previewPages": [
-          "assets/documents/previews/teaching-assistant-certificate-c-programming-lab-b90be4ad/page-001.webp"
-        ]
+        "file": "assets/documents/teaching/IIT-Madras-C-Programming-Lab-TA-Certificate.jpg",
+        "type": "image"
       }
     ]
   },
@@ -148,10 +149,8 @@
     "documents": [
       {
         "title": "Research Internship Certificate",
-        "type": "pdf",
-        "previewPages": [
-          "assets/documents/previews/research-internship-certificate-653dc8dd/page-001.webp"
-        ]
+        "file": "assets/documents/internships/Aashik Arun (CSE).pdf",
+        "type": "pdf"
       }
     ]
   }
