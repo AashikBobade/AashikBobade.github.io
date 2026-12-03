@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
-"""Convert public document sources to permanently watermarked WebP previews.
+"""Create watermarked image previews for newly added portfolio documents.
 
-Expected source paths in data/*.json use the existing public-style prefix:
-  assets/documents/<relative-file-path>
+Behavior is intentionally incremental:
+- Scan assets/documents recursively on every run (excluding previews).
+- Discover document source references in data/*.json (file/certificate fields).
+- Process only referenced originals that actually exist in assets/documents or
+  private-documents. Missing files are skipped, never treated as batch-fatal.
+- Reuse previewPages already recorded in the local manifest or JSON.
+- Restore previously generated previewPages into JSON without rendering again.
+- Move only successfully processed source files out of the public document tree.
+- Never alter already-generated preview directories.
 
-For normal documents, the first run copies each referenced original to the
-ignored local folder private-documents/<relative-file-path>, generates
-watermarked WebP pages, rewrites the JSON record to previewPages, and removes
-the original from the public assets/documents tree.
-
-EXCEPTION: assets/documents/AashikArunBobadeResume.pdf is intentionally kept
-public as the clean, downloadable resume used by the hero button. The script
-still renders a separately watermarked preview for the Document Vault, but
-never moves or deletes this exact source file.
-
-The ignored local manifest preserves the relationship between original files
-and generated previews. Each run also discovers newly added JSON references
-and merges them into the existing manifest, so future documents are picked up
-without deleting the manifest.
+A new source must be referenced by a `file` or `certificate` field in data/*.json
+so the script can attach its generated pages to the correct portfolio record.
+Unreferenced files are reported but left untouched.
 """
 
 from __future__ import annotations
@@ -27,13 +23,14 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
 try:
     import pymupdf as fitz
     from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
-except ImportError as exc:
+except ImportError as exc:  # pragma: no cover - environment-specific message
     raise SystemExit(
         "Missing dependencies. Run: python -m pip install -r requirements-documents.txt"
     ) from exc
@@ -48,23 +45,15 @@ PREVIEW_ROOT = PUBLIC_DOCS_ROOT / "previews"
 SUPPORTED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}
 SOURCE_PREFIX = "assets/documents/"
 
-# This exact file is deliberately public for the hero's clean Resume download.
-# It is ALSO rendered into watermarked page images for the Document Vault.
+# The clean resume remains available for the portfolio's main Resume action.
+# A separate watermarked preview may still exist under assets/documents/previews.
 PRESERVED_PUBLIC_SOURCES = {
     "assets/documents/AashikArunBobadeResume.pdf",
 }
 
 
-def log(message: str) -> None:
+def log(message: str = "") -> None:
     print(message, flush=True)
-
-
-def normalize_repo_path(value: str) -> str:
-    return Path(value.replace("\\", "/")).as_posix()
-
-
-def is_preserved_public_source(value: str) -> bool:
-    return normalize_repo_path(value) in PRESERVED_PUBLIC_SOURCES
 
 
 def slugify(value: str) -> str:
@@ -73,11 +62,26 @@ def slugify(value: str) -> str:
     return value.strip("-") or "document"
 
 
+def manifest_key(entry: dict[str, Any]) -> tuple[str, str, str]:
+    """Stable identity independent of list indexes and role ordering."""
+    return (
+        str(entry.get("dataFile", "")),
+        str(entry.get("sourceField", "")),
+        str(entry.get("publicSource", "")),
+    )
+
+
+def default_preview_directory(data_file: str, source_field: str, public_source: str, title: str) -> str:
+    identity = f"{data_file}|{source_field}|{public_source}"
+    digest = hashlib.sha1(identity.encode("utf-8")).hexdigest()[:8]
+    return (Path("assets/documents/previews") / f"{slugify(title)}-{digest}").as_posix()
+
+
 def get_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = [
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/Library/Fonts/Arial.ttf",
-        "/System/Library/Fonts/Helvetica.ttc",
+        "/Library/Fonts/Helvetica.ttc",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
     ]
@@ -86,12 +90,12 @@ def get_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
             try:
                 return ImageFont.truetype(candidate, size=size)
             except OSError:
-                continue
+                pass
     return ImageFont.load_default()
 
 
 def add_permanent_watermark(image: Image.Image) -> Image.Image:
-    """Add a diagonal tiled name watermark plus a footer strip to a page image."""
+    """Apply the fixed tiled watermark and footer used by the current portfolio."""
     base = ImageOps.exif_transpose(image).convert("RGB")
     width, height = base.size
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -139,7 +143,8 @@ def add_permanent_watermark(image: Image.Image) -> Image.Image:
 
 
 def render_source(source: Path, output_dir: Path, dpi: int, quality: int) -> list[str]:
-    output_dir.mkdir(parents=True, exist_ok=True)
+    """Render a PDF or image source into watermarked WebP pages atomically."""
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
     pages: list[Image.Image] = []
 
     if source.suffix.lower() == ".pdf":
@@ -147,21 +152,26 @@ def render_source(source: Path, output_dir: Path, dpi: int, quality: int) -> lis
             pdf = fitz.open(source)
         except Exception as exc:
             raise RuntimeError(f"Could not open PDF: {source} ({exc})") from exc
-        if pdf.is_encrypted:
-            raise RuntimeError(f"PDF is password-protected: {source}. Remove protection locally before processing.")
-        if pdf.page_count == 0:
-            raise RuntimeError(f"PDF has no pages: {source}")
-        scale = dpi / 72.0
-        matrix = fitz.Matrix(scale, scale)
-        for page_index in range(pdf.page_count):
-            page = pdf.load_page(page_index)
-            pix = page.get_pixmap(matrix=matrix, alpha=False, colorspace=fitz.csRGB)
-            page_image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-            pages.append(page_image)
-        pdf.close()
+        try:
+            if pdf.is_encrypted:
+                raise RuntimeError(f"PDF is password-protected: {source}")
+            if pdf.page_count == 0:
+                raise RuntimeError(f"PDF has no pages: {source}")
+            matrix = fitz.Matrix(dpi / 72.0, dpi / 72.0)
+            for page_index in range(pdf.page_count):
+                page = pdf.load_page(page_index)
+                pix = page.get_pixmap(matrix=matrix, alpha=False, colorspace=fitz.csRGB)
+                pages.append(Image.frombytes("RGB", [pix.width, pix.height], pix.samples))
+        finally:
+            pdf.close()
     else:
-        with Image.open(source) as input_image:
-            pages.append(ImageOps.exif_transpose(input_image).convert("RGB"))
+        try:
+            with Image.open(source) as input_image:
+                input_image.verify()
+            with Image.open(source) as input_image:
+                pages.append(ImageOps.exif_transpose(input_image).convert("RGB"))
+        except Exception as exc:
+            raise RuntimeError(f"Could not open image: {source} ({exc})") from exc
 
     temp_dir = output_dir.with_name(output_dir.name + ".tmp")
     if temp_dir.exists():
@@ -182,6 +192,7 @@ def render_source(source: Path, output_dir: Path, dpi: int, quality: int) -> lis
             )
             generated.append(filename)
 
+        # New entries should not collide with established preview directories.
         if output_dir.exists():
             shutil.rmtree(output_dir)
         temp_dir.rename(output_dir)
@@ -189,8 +200,27 @@ def render_source(source: Path, output_dir: Path, dpi: int, quality: int) -> lis
         if temp_dir.exists():
             shutil.rmtree(temp_dir)
         raise
+    finally:
+        for page_image in pages:
+            try:
+                page_image.close()
+            except Exception:
+                pass
 
     return generated
+
+
+def stable_record_match(record: dict[str, Any]) -> dict[str, Any]:
+    """Capture identity fields that survive insertion/reordering of JSON arrays."""
+    keys = (
+        "title", "name", "period", "role", "organization", "provider",
+        "degree", "date", "year", "category", "certificateId", "verificationId",
+    )
+    return {
+        key: record[key]
+        for key in keys
+        if isinstance(record.get(key), (str, int, float))
+    }
 
 
 def walk_records(node: Any, locator: list[Any] | None = None):
@@ -199,10 +229,9 @@ def walk_records(node: Any, locator: list[Any] | None = None):
         for field in ("file", "certificate"):
             value = node.get(field)
             if isinstance(value, str) and value.startswith(SOURCE_PREFIX):
-                suffix = Path(value).suffix.lower()
-                if suffix in SUPPORTED_EXTENSIONS:
+                if Path(value).suffix.lower() in SUPPORTED_EXTENSIONS:
                     title = node.get("title") or node.get("name") or node.get("role") or Path(value).stem
-                    yield locator, field, value, str(title)
+                    yield locator, field, value, str(title), node.get("previewPages"), stable_record_match(node)
         for key, value in node.items():
             yield from walk_records(value, locator + [key])
     elif isinstance(node, list):
@@ -210,183 +239,97 @@ def walk_records(node: Any, locator: list[Any] | None = None):
             yield from walk_records(value, locator + [index])
 
 
-def manifest_identity(entry: dict[str, Any]) -> tuple[str, str, str, str]:
-    return (
-        str(entry["dataFile"]),
-        json.dumps(entry["recordPath"], separators=(",", ":")),
-        str(entry["sourceField"]),
-        normalize_repo_path(str(entry["publicSource"])),
-    )
-
-
-def make_manifest_entry(
-    data_file: Path,
-    locator: list[Any],
-    field: str,
-    public_source: str,
-    title: str,
-    existing_preview_pages: list[str] | None = None,
-) -> dict[str, Any]:
-    relative = public_source[len(SOURCE_PREFIX):]
-    private_source = (Path("private-documents") / relative).as_posix()
-    identity = f"{data_file.relative_to(ROOT).as_posix()}|{locator}|{field}|{public_source}"
-    digest = hashlib.sha1(identity.encode("utf-8")).hexdigest()[:8]
-    slug = f"{slugify(title)}-{digest}"
-    if existing_preview_pages:
-        preview_directory = Path(existing_preview_pages[0]).parent.as_posix()
-    else:
-        preview_directory = (Path("assets/documents/previews") / slug).as_posix()
-
-    entry: dict[str, Any] = {
-        "dataFile": data_file.relative_to(ROOT).as_posix(),
-        "recordPath": locator,
-        "sourceField": field,
-        "publicSource": normalize_repo_path(public_source),
-        "privateSource": private_source,
-        "previewDirectory": preview_directory,
-        "title": str(title),
-    }
-    if existing_preview_pages:
-        entry["previewPages"] = existing_preview_pages
-    return entry
-
-
-def discover_preserved_resume_entry() -> list[dict[str, Any]]:
-    """Recover the Resume preview mapping even after its `file` field was replaced.
-
-    This is useful if the ignored local manifest is recreated while the clean
-    hero resume still exists at its intentionally public path.
-    """
-    public_source = "assets/documents/AashikArunBobadeResume.pdf"
-    if not (ROOT / public_source).exists():
-        return []
-
-    data_file = DATA_DIR / "documents.json"
-    if not data_file.exists():
-        return []
-    content = json.loads(data_file.read_text(encoding="utf-8"))
-    found: list[dict[str, Any]] = []
-
-    def visit(node: Any, locator: list[Any] | None = None) -> None:
-        locator = locator or []
-        if isinstance(node, dict):
-            title = str(node.get("title", "")).strip().lower()
-            file_value = node.get("file")
-            preview_pages = node.get("previewPages")
-            matches_resume = title == "resume" and (
-                file_value == public_source or isinstance(preview_pages, list)
-            )
-            if matches_resume:
-                pages = preview_pages if isinstance(preview_pages, list) else None
-                found.append(
-                    make_manifest_entry(
-                        data_file,
-                        locator,
-                        "file",
-                        public_source,
-                        str(node.get("title") or "Resume"),
-                        pages,
-                    )
-                )
-            for key, value in node.items():
-                visit(value, locator + [key])
-        elif isinstance(node, list):
-            for index, value in enumerate(node):
-                visit(value, locator + [index])
-
-    visit(content)
-    return found
-
-
-def discover_manifest() -> dict[str, Any]:
-    documents: list[dict[str, Any]] = []
+def load_data_files() -> dict[str, Any]:
+    data: dict[str, Any] = {}
     for data_file in sorted(DATA_DIR.glob("*.json")):
         try:
-            content = json.loads(data_file.read_text(encoding="utf-8"))
+            data[data_file.relative_to(ROOT).as_posix()] = json.loads(data_file.read_text(encoding="utf-8"))
         except Exception as exc:
             raise RuntimeError(f"Invalid JSON in {data_file.relative_to(ROOT)}: {exc}") from exc
-        for locator, field, public_source, title in walk_records(content):
-            documents.append(
-                make_manifest_entry(data_file, locator, field, public_source, title)
+    return data
+
+
+def discover_references(data: dict[str, Any]) -> list[dict[str, Any]]:
+    discovered: list[dict[str, Any]] = []
+    for data_file, content in data.items():
+        for locator, field, public_source, title, record_preview_pages, record_match in walk_records(content):
+            relative = public_source[len(SOURCE_PREFIX):]
+            item = {
+                "dataFile": data_file,
+                "recordPath": locator,
+                "sourceField": field,
+                "publicSource": public_source,
+                "privateSource": (Path("private-documents") / relative).as_posix(),
+                "title": title,
+                "recordMatch": record_match,
+            }
+            item["previewDirectory"] = default_preview_directory(
+                data_file, field, public_source, title
             )
-
-    documents.extend(discover_preserved_resume_entry())
-
-    # De-duplicate entries discovered both from the `file` field and the
-    # special Resume recovery path.
-    unique: dict[tuple[str, str, str, str], dict[str, Any]] = {}
-    for entry in documents:
-        unique[manifest_identity(entry)] = entry
-
-    if not unique:
-        raise RuntimeError(
-            "No supported assets/documents/*.pdf or image references were found in data/*.json. "
-            "Check your JSON paths before running this script."
-        )
-    return {"version": 2, "documents": list(unique.values())}
+            if isinstance(record_preview_pages, list) and record_preview_pages:
+                item["previewPages"] = record_preview_pages
+            discovered.append(item)
+    return discovered
 
 
-def load_or_create_manifest(dry_run: bool) -> dict[str, Any]:
-    """Load prior mappings and merge in newly referenced documents."""
-    discovered = discover_manifest()
-
-    if LOCAL_MANIFEST.exists():
+def scan_public_assets() -> list[Path]:
+    """Find source documents currently in assets/documents, excluding previews."""
+    found: list[Path] = []
+    if not PUBLIC_DOCS_ROOT.exists():
+        return found
+    for path in PUBLIC_DOCS_ROOT.rglob("*"):
+        if not path.is_file():
+            continue
         try:
-            existing = json.loads(LOCAL_MANIFEST.read_text(encoding="utf-8"))
-        except Exception as exc:
-            raise RuntimeError(f"Could not read local manifest {LOCAL_MANIFEST}: {exc}") from exc
-        entries = existing.get("documents", [])
-        merged: dict[tuple[str, str, str, str], dict[str, Any]] = {
-            manifest_identity(entry): entry for entry in entries
-        }
-        new_count = 0
-        for entry in discovered["documents"]:
-            key = manifest_identity(entry)
-            if key not in merged:
-                merged[key] = entry
-                new_count += 1
-        manifest = {"version": 2, "documents": list(merged.values())}
-        if new_count:
-            log(f"Discovered {new_count} newly added document reference(s).")
-    else:
-        manifest = discovered
-        if not dry_run:
-            log(f"Creating local-only manifest: {LOCAL_MANIFEST.relative_to(ROOT)}")
-
-    if not dry_run:
-        LOCAL_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-        LOCAL_MANIFEST.write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-    return manifest
+            relative = path.relative_to(ROOT).as_posix()
+        except ValueError:
+            continue
+        if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
+            continue
+        if relative in PRESERVED_PUBLIC_SOURCES:
+            continue
+        if PREVIEW_ROOT in path.parents:
+            continue
+        found.append(path)
+    return sorted(found)
 
 
-def resolve_source(entry: dict[str, Any]) -> tuple[Path, Path | None]:
-    """Resolve originals, preferring the public clean Resume when applicable."""
-    public_source = ROOT / entry["publicSource"]
-    private_source = ROOT / entry["privateSource"]
+def load_or_update_manifest(
+    discovered: list[dict[str, Any]],
+    existing_manifest: dict[str, Any] | None,
+) -> tuple[dict[str, Any], int, int]:
+    manifest = existing_manifest or {"version": 2, "documents": []}
+    manifest.setdefault("documents", [])
+    known = {manifest_key(entry): entry for entry in manifest["documents"]}
+    added = 0
+    relocated = 0
 
-    if is_preserved_public_source(entry["publicSource"]):
-        # Use the explicitly public clean resume as the source when present.
-        # Never copy it to private storage and never return it for deletion.
-        if public_source.exists():
-            return public_source, None
-        if private_source.exists():
-            return private_source, None
-        raise FileNotFoundError(
-            f"Clean public resume not found at {entry['publicSource']}, and no local backup exists at {entry['privateSource']}"
-        )
+    for item in discovered:
+        key = manifest_key(item)
+        existing = known.get(key)
+        if existing is None:
+            manifest["documents"].append(item)
+            known[key] = item
+            added += 1
+            continue
 
-    if private_source.exists():
-        return private_source, public_source if public_source.exists() else None
-    if public_source.exists():
-        private_source.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(public_source, private_source)
-        return private_source, public_source
-    raise FileNotFoundError(
-        f"Original not found. Expected either {entry['privateSource']} or {entry['publicSource']}"
-    )
+        if existing.get("recordPath") != item.get("recordPath"):
+            existing["recordPath"] = item["recordPath"]
+            relocated += 1
+        existing["title"] = item["title"]
+        if item.get("recordMatch"):
+            existing["recordMatch"] = item["recordMatch"]
+        # If JSON already contains a previewPages array and the local manifest
+        # does not, retain those pages as the processed state.
+        if not existing.get("previewPages") and item.get("previewPages"):
+            existing["previewPages"] = item["previewPages"]
+        if not existing.get("previewDirectory"):
+            existing["previewDirectory"] = item["previewDirectory"]
+        if not existing.get("privateSource"):
+            existing["privateSource"] = item["privateSource"]
+
+    manifest["version"] = 2
+    return manifest, added, relocated
 
 
 def get_at_path(root: Any, locator: list[Any]) -> Any:
@@ -396,131 +339,293 @@ def get_at_path(root: Any, locator: list[Any]) -> Any:
     return current
 
 
-def migrate(args: argparse.Namespace) -> int:
-    manifest = load_or_create_manifest(args.dry_run)
+def set_at_path(root: Any, locator: list[Any], value: Any) -> None:
+    if not locator:
+        raise ValueError("A document record cannot be the JSON root")
+    parent = get_at_path(root, locator[:-1])
+    parent[locator[-1]] = value
+
+
+def existing_preview_pages(entry: dict[str, Any]) -> list[str]:
+    preview_directory = ROOT / str(entry.get("previewDirectory", ""))
+    if not preview_directory.is_dir():
+        return []
+    page_files = sorted(preview_directory.glob("page-*.webp"))
+    if not page_files:
+        return []
+
+    pages: list[str] = []
+    for index, page in enumerate(page_files, start=1):
+        if page.name != f"page-{index:03d}.webp" or page.stat().st_size <= 0:
+            return []
+        try:
+            with Image.open(page) as image_file:
+                image_file.verify()
+        except Exception:
+            return []
+        pages.append((Path(entry["previewDirectory"]) / page.name).as_posix())
+    return pages
+
+
+def source_paths(entry: dict[str, Any]) -> tuple[Path, Path]:
+    return ROOT / str(entry["privateSource"]), ROOT / str(entry["publicSource"])
+
+
+def source_is_available(entry: dict[str, Any]) -> bool:
+    private_source, public_source = source_paths(entry)
+    return private_source.is_file() or public_source.is_file()
+
+
+def resolve_existing_source(entry: dict[str, Any]) -> tuple[Path | None, Path | None]:
+    private_source, public_source = source_paths(entry)
+    if private_source.is_file():
+        return private_source, public_source if public_source.is_file() else None
+    if public_source.is_file():
+        private_source.parent.mkdir(parents=True, exist_ok=True)
+        if not private_source.exists():
+            shutil.copy2(public_source, private_source)
+        return private_source, public_source
+    return None, None
+
+
+def write_json_atomic(path: Path, data: Any) -> None:
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    temp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp_path.replace(path)
+
+
+def write_manifest_atomic(manifest: dict[str, Any]) -> None:
+    LOCAL_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    write_json_atomic(LOCAL_MANIFEST, manifest)
+
+
+def find_record_by_match(root: Any, match: dict[str, Any]) -> list[dict[str, Any]]:
+    matches: list[dict[str, Any]] = []
+
+    def visit(node: Any) -> None:
+        if isinstance(node, dict):
+            if all(node.get(key) == value for key, value in match.items()):
+                matches.append(node)
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+
+    if match:
+        visit(root)
+    return matches
+
+
+def update_records_from_manifest(data: dict[str, Any], manifest: dict[str, Any]) -> tuple[int, list[str]]:
+    updated = 0
+    warnings: list[str] = []
+    for entry in manifest.get("documents", []):
+        pages = entry.get("previewPages")
+        if not isinstance(pages, list) or not pages:
+            continue
+        data_file = entry.get("dataFile")
+        if data_file not in data:
+            continue
+
+        record = None
+        match = entry.get("recordMatch")
+        if isinstance(match, dict) and match:
+            matches = find_record_by_match(data[data_file], match)
+            if len(matches) == 1:
+                record = matches[0]
+
+        # Use the stable match first; the saved path is a compatibility fallback
+        # for older manifest entries and records without enough identity fields.
+        if record is None:
+            try:
+                candidate = get_at_path(data[data_file], entry.get("recordPath", []))
+                if isinstance(candidate, dict):
+                    if not match or all(candidate.get(key) == value for key, value in match.items()):
+                        record = candidate
+            except (KeyError, IndexError, TypeError):
+                pass
+
+        if not isinstance(record, dict):
+            warnings.append(f"Could not uniquely locate JSON record for {entry.get('title', entry.get('publicSource'))}")
+            continue
+        if record.get("previewPages") != pages or entry.get("sourceField") in record:
+            record["previewPages"] = pages
+            record.pop(str(entry.get("sourceField", "file")), None)
+            updated += 1
+    return updated, warnings
+
+
+def archive_public_original(entry: dict[str, Any]) -> bool:
+    public_source = str(entry.get("publicSource", ""))
+    if public_source in PRESERVED_PUBLIC_SOURCES:
+        return False
+    private_path, public_path = source_paths(entry)
+    if not public_path.is_file():
+        return False
+    private_path.parent.mkdir(parents=True, exist_ok=True)
+    if not private_path.exists():
+        shutil.copy2(public_path, private_path)
+    public_path.unlink()
+    return True
+
+
+def run(args: argparse.Namespace) -> int:
+    data = load_data_files()
+    discovered = discover_references(data)
+
+    existing_manifest: dict[str, Any] | None = None
+    if LOCAL_MANIFEST.exists():
+        try:
+            existing_manifest = json.loads(LOCAL_MANIFEST.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise RuntimeError(f"Could not read local manifest {LOCAL_MANIFEST}: {exc}") from exc
+        if not isinstance(existing_manifest, dict) or not isinstance(existing_manifest.get("documents", []), list):
+            raise RuntimeError(f"Invalid local manifest format: {LOCAL_MANIFEST}")
+
+    manifest, added, relocated = load_or_update_manifest(discovered, existing_manifest)
+    public_files = scan_public_assets()
+    referenced_sources = {str(entry.get("publicSource", "")) for entry in manifest.get("documents", [])}
+    unreferenced = [
+        path for path in public_files
+        if path.relative_to(ROOT).as_posix() not in referenced_sources
+    ]
+
+    ready: list[dict[str, Any]] = []
+    already_done = 0
+    missing: list[dict[str, Any]] = []
+
+    for entry in manifest.get("documents", []):
+        if entry.get("previewPages"):
+            already_done += 1
+            continue
+
+        # Recover a previous successful render if the manifest write was
+        # interrupted after the image files were committed.
+        recovered_pages = existing_preview_pages(entry)
+        if recovered_pages:
+            entry["previewPages"] = recovered_pages
+            already_done += 1
+            continue
+
+        if source_is_available(entry):
+            ready.append(entry)
+        else:
+            missing.append(entry)
+
     if args.dry_run:
-        log(f"DRY RUN: {len(manifest['documents'])} document source(s) in the local manifest.")
-        for entry in manifest["documents"]:
-            marker = " [KEEP CLEAN PUBLIC RESUME]" if is_preserved_public_source(entry["publicSource"]) else ""
-            log(f"  {entry['publicSource']}  ->  {entry['previewDirectory']}{marker}")
+        log("WATERMARKING DRY RUN")
+        log(f"Document source references in data/*.json: {len(discovered)}")
+        log(f"Previously processed documents (will not be re-rendered): {already_done}")
+        log(f"New/unprocessed documents present and ready: {len(ready)}")
+        for entry in ready:
+            log(f"  READY  {entry['publicSource']}  ->  {entry['previewDirectory']}")
+        log(f"Missing source files skipped (will be detected when added): {len(missing)}")
+        for entry in missing:
+            log(f"  SKIP   {entry['publicSource']}")
+        log(f"Unreferenced source files found under assets/documents: {len(unreferenced)}")
+        for path in unreferenced:
+            log(f"  NOTE   {path.relative_to(ROOT).as_posix()} (add a JSON file/certificate reference to publish it in the portfolio)")
+        log("No files or JSON records were changed.")
         return 0
 
-    errors: list[str] = []
-    updates: dict[str, Any] = {}
-    public_sources_to_remove: set[Path] = set()
-    generated_count = 0
-    processed_count = 0
+    skipped_errors: list[str] = []
+    generated_pages = 0
+    processed_entries = 0
 
-    for entry in manifest["documents"]:
+    for entry in ready:
+        private_path, public_path = source_paths(entry)
+        private_existed_before = private_path.is_file()
+        source, _ = resolve_existing_source(entry)
+        if source is None:
+            # The source may have been moved between the scan and conversion.
+            missing.append(entry)
+            continue
+        preview_dir = ROOT / str(entry["previewDirectory"])
         try:
-            source, public_source = resolve_source(entry)
-            preview_dir = ROOT / entry["previewDirectory"]
             page_files = render_source(source, preview_dir, args.dpi, args.quality)
-            preview_paths = [
+            preview_pages = [
                 (Path(entry["previewDirectory"]) / filename).as_posix()
                 for filename in page_files
             ]
-            entry["previewPages"] = preview_paths
-
-            if public_source is not None and not is_preserved_public_source(entry["publicSource"]):
-                public_sources_to_remove.add(public_source)
-
-            generated_count += len(preview_paths)
-            processed_count += 1
-            if is_preserved_public_source(entry["publicSource"]):
-                log(f"Processed clean Resume for watermarked vault preview; kept public original: {entry['publicSource']}")
-            else:
-                log(f"Processed: {entry['title']} ({len(preview_paths)} page(s))")
+            if not preview_pages:
+                raise RuntimeError("No preview pages were generated")
+            entry["previewPages"] = preview_pages
+            generated_pages += len(preview_pages)
+            processed_entries += 1
+            log(f"Processed: {entry.get('title', entry['publicSource'])} ({len(preview_pages)} page(s))")
         except Exception as exc:
-            errors.append(f"{entry.get('title', entry['publicSource'])}: {exc}")
+            skipped_errors.append(f"{entry.get('title', entry['publicSource'])}: {exc}")
+            # If this run made a private safety copy of a bad public source,
+            # discard that copy so replacing the public file is enough to retry.
+            if not private_existed_before and private_path.is_file() and public_path.is_file():
+                private_path.unlink(missing_ok=True)
+            log(f"Skipped unreadable source: {entry.get('title', entry['publicSource'])}")
 
-    if errors:
-        log("\nERROR: Some documents could not be processed. JSON files and public originals were left unchanged.")
-        for error in errors:
-            log(f"  - {error}")
-        log("Fix the missing/corrupt sources and run the script again.")
-        return 1
+    # Restore all previously processed records and add pages for newly processed
+    # documents. This repairs JSON left raw when an unrelated missing file used
+    # to abort an earlier run.
+    updated_records, record_warnings = update_records_from_manifest(data, manifest)
 
-    # Rewrite all JSON records to reference only generated public page images.
-    # The hero's clean Resume button is hard-coded to the preserved path in
-    # index.html, so the documents.json Resume record can remain preview-only.
-    for entry in manifest["documents"]:
-        data_file = ROOT / entry["dataFile"]
-        if str(data_file) not in updates:
-            updates[str(data_file)] = json.loads(data_file.read_text(encoding="utf-8"))
-        record = get_at_path(updates[str(data_file)], entry["recordPath"])
-        record["previewPages"] = entry["previewPages"]
-        record.pop(entry["sourceField"], None)
+    for data_file, content in data.items():
+        file_path = ROOT / data_file
+        original = json.loads(file_path.read_text(encoding="utf-8"))
+        if content != original:
+            write_json_atomic(file_path, content)
 
-    for path_text, data in updates.items():
-        Path(path_text).write_text(
-            json.dumps(data, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-
-    # Remove only ordinary public originals, and only after every source has
-    # been processed successfully. The exact Resume path is exempt.
     if not args.keep_public_originals:
-        for public_source in public_sources_to_remove:
-            try:
-                public_source.unlink(missing_ok=True)
-            except OSError as exc:
-                log(f"WARNING: Could not remove public original {public_source}: {exc}")
+        archived = 0
+        for entry in manifest.get("documents", []):
+            if entry.get("previewPages"):
+                try:
+                    if archive_public_original(entry):
+                        archived += 1
+                except OSError as exc:
+                    log(f"WARNING: Could not move public original {entry.get('publicSource')}: {exc}")
+    else:
+        archived = 0
 
-        if PUBLIC_DOCS_ROOT.exists():
-            for leftover in PUBLIC_DOCS_ROOT.rglob("*"):
-                if not leftover.is_file() or PREVIEW_ROOT in leftover.parents:
-                    continue
-                if leftover.suffix.lower() not in SUPPORTED_EXTENSIONS:
-                    continue
-                relative = leftover.relative_to(ROOT).as_posix()
-                if is_preserved_public_source(relative):
-                    log(f"Kept intentionally public clean Resume: {relative}")
-                    continue
-                relative_under_docs = leftover.relative_to(PUBLIC_DOCS_ROOT)
-                private_target = PRIVATE_ROOT / relative_under_docs
-                private_target.parent.mkdir(parents=True, exist_ok=True)
-                if not private_target.exists():
-                    shutil.copy2(leftover, private_target)
-                leftover.unlink(missing_ok=True)
-                log(f"Moved unreferenced public document to local-only storage: {relative_under_docs}")
+    write_manifest_atomic(manifest)
 
-    LOCAL_MANIFEST.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-
-    preserved = sorted(PRESERVED_PUBLIC_SOURCES)
     log("\nSUCCESS")
-    log(f"Documents processed: {processed_count}")
-    log(f"Watermarked pages generated: {generated_count}")
+    log(f"New documents processed: {processed_entries}")
+    log(f"Watermarked pages generated: {generated_pages}")
+    log(f"Previously processed documents retained without re-rendering: {already_done}")
+    log(f"JSON document records repaired/updated: {updated_records}")
+    log(f"Missing source files skipped: {len(missing)}")
+    log(f"Public originals moved to local-only storage: {archived}")
+    log(f"Unreferenced source files left untouched: {len(unreferenced)}")
     log(f"Public previews: {PREVIEW_ROOT.relative_to(ROOT)}")
     log(f"Local originals (git-ignored): {PRIVATE_ROOT.relative_to(ROOT)}")
-    log("Clean public resume intentionally preserved:")
-    for path in preserved:
-        log(f"  {path}")
+
+    if record_warnings:
+        log("\nRecord mapping warnings:")
+        for warning in record_warnings:
+            log(f"  - {warning}")
+    if skipped_errors:
+        log("\nUnreadable/corrupt sources skipped (other documents were still processed):")
+        for error in skipped_errors:
+            log(f"  - {error}")
+    if missing:
+        log("\nMissing source files (skipped; no longer stop the batch):")
+        for entry in missing:
+            log(f"  - {entry.get('publicSource')}")
+        log("Add a source at the exact path above and run this script again; it will be detected automatically.")
+    if unreferenced:
+        log("\nUnreferenced files were not processed because no JSON record points to them.")
     if args.keep_public_originals:
-        log("WARNING: --keep-public-originals was used. Other raw documents may remain publicly accessible.")
-    else:
-        log("All other referenced and unreferenced source documents under assets/documents were removed from the public tree after processing.")
+        log("WARNING: --keep-public-originals was used. Raw source documents remain public.")
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description=(
-            "Watermark documents referenced by data/*.json while preserving the "
-            "clean public hero resume at assets/documents/AashikArunBobadeResume.pdf."
-        )
+        description="Incrementally watermark only new document sources that exist and repair existing preview references."
     )
     parser.add_argument("--dpi", type=int, default=144, help="PDF render DPI (default: 144).")
     parser.add_argument("--quality", type=int, default=86, help="WebP quality 1-100 (default: 86).")
-    parser.add_argument("--dry-run", action="store_true", help="List references without changing files.")
-    parser.add_argument(
-        "--keep-public-originals",
-        action="store_true",
-        help="Keep all source files in assets/documents (not recommended; raw files remain public).",
-    )
+    parser.add_argument("--dry-run", action="store_true", help="Check actual files and report planned work without changes.")
+    parser.add_argument("--keep-public-originals", action="store_true", help="Keep raw source files in assets/documents (not recommended).")
     args = parser.parse_args()
 
     if not 72 <= args.dpi <= 300:
@@ -529,7 +634,7 @@ def main() -> int:
         parser.error("--quality must be between 40 and 100")
 
     try:
-        return migrate(args)
+        return run(args)
     except Exception as exc:
         log(f"ERROR: {exc}")
         return 1

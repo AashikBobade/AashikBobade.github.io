@@ -3,7 +3,7 @@
     "role": "AI Engineer",
     "organization": "Directorate General of Information Systems (DGIS), Indian Army · Delhi",
     "period": "Aug 2026 - Nov 2026",
-    "description": "Contributed to developing an AI-powered chatbot integrating Natural Language-to-SQL (NL2SQL) for querying structured databases and Retrieval-Augmented Generation (RAG) for document-grounded question answering. Also developed time-series forecasting and predictive models to derive actionable insights from historical data.",
+    "description": "Selected as one of 20 students from approximately 50,000 shortlisted candidates across India for the Indian Army Internship Programme 2026–27. At the Headquarters, Directorate General of Information Systems (DGIS), contributed to developing an AI-powered conversational assistant integrating Natural Language-to-SQL (NL2SQL) for structured database querying and Retrieval-Augmented Generation (RAG) for document-grounded question answering. Also developed time-series forecasting and predictive models to derive actionable insights from historical data.",
     "tags": [
       "AI Engineering",
       "Large Language Models",
@@ -12,12 +12,22 @@
       "RAG",
       "Time-Series Forecasting",
       "Predictive Analytics"
+    ],
+    "documents": [
+      {
+        "title": "Indian Army Internship Programme 2026-27 — Completion Certificate",
+        "buttonLabel": "View Internship Completion Certificate",
+        "type": "pdf",
+        "previewPages": [
+          "assets/documents/previews/indian-army-internship-programme-2026-27-completion-certificate-43967135/page-001.webp"
+        ]
+      }
     ]
   },
   {
     "role": "Odin — Writer",
     "organization": "Mercor · Part-time Contract · Remote",
-    "period": "18 Oct 2026 – 28 Nov 2026",
+    "period": "18 Oct 2026 - 28 Nov 2026",
     "description": "Contributed to a research project supporting a leading AI lab in benchmarking and improving advanced language models. Created structured research questions, answers and evaluation resources, as well as screen-recorded walkthroughs demonstrating task workflows carried out on macOS. Developed a data-analysis workaround and clearly explained the analytical approach, including the purpose, relevance and interpretation of key metrics.",
     "tags": [
       "LLM Benchmarking",
@@ -32,7 +42,7 @@
   {
     "role": "Teaching Assistant — AI & ML",
     "organization": "Vishlesan i-Hub, IIT Patna",
-    "period": "Aug 2025 – Present",
+    "period": "Aug 2025 - Present",
     "description": "Support teaching and learner enablement for AI and machine learning coursework, helping bridge theory and implementation.",
     "tags": [
       "AI",
@@ -57,38 +67,50 @@
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jul-Oct 2022",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc22-cs123.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-discrete-mathematics-7e2909d9/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jul-Oct 2023",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc23-cs109.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-discrete-mathematics-65571e65/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Discrete Mathematics",
         "period": "Jan-Apr 2024",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs58.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-discrete-mathematics-6997939e/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Deep Learning · IIT Ropar",
         "period": "Jul-Oct 2024",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc24-cs114.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-deep-learning-iit-ropar-17e8e777/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — Deep Learning · IIT Ropar",
         "period": "Jan-Apr 2025",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs21.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-deep-learning-iit-ropar-0d5afb50/page-001.webp"
+        ]
       },
       {
         "title": "Teaching Assistant — The Joy of Computing using Python",
         "period": "Jul-Oct 2025",
-        "file": "assets/documents/teaching/bobadeaashik@gmail.com_noc25-cs103.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-the-joy-of-computing-using-python-f1c2ac58/page-001.webp"
+        ]
       }
     ]
   },
@@ -128,8 +150,10 @@
     "documents": [
       {
         "title": "Teaching Assistant Certificate — C Programming Lab",
-        "file": "assets/documents/teaching/IIT-Madras-C-Programming-Lab-TA-Certificate.jpg",
-        "type": "image"
+        "type": "image",
+        "previewPages": [
+          "assets/documents/previews/teaching-assistant-certificate-c-programming-lab-b90be4ad/page-001.webp"
+        ]
       }
     ]
   },
@@ -149,8 +173,10 @@
     "documents": [
       {
         "title": "Research Internship Certificate",
-        "file": "assets/documents/internships/Aashik Arun (CSE).pdf",
-        "type": "pdf"
+        "type": "pdf",
+        "previewPages": [
+          "assets/documents/previews/research-internship-certificate-653dc8dd/page-001.webp"
+        ]
       }
     ]
   }

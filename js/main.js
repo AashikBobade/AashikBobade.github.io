@@ -528,7 +528,10 @@ function renderExperience() {
                 </div>
 
                 ${
-                  item.documents && item.documents.length
+                  item.documents &&
+                  item.documents.some(
+                    document => Array.isArray(document.previewPages) && document.previewPages.length > 0
+                  )
                     ? `
                       <div class="mt-4">
 
@@ -539,6 +542,9 @@ function renderExperience() {
                         <div class="d-flex flex-wrap gap-2">
 
                           ${item.documents
+                            .filter(
+                              document => Array.isArray(document.previewPages) && document.previewPages.length > 0
+                            )
                             .map(
                               document => `
                                 <button
@@ -553,9 +559,11 @@ function renderExperience() {
                                 >
                                   <i class="bi bi-file-earmark-text me-1"></i>
                                   ${
-                                    item.documents.length === 1
-                                      ? "View Supporting Certificate"
-                                      : escapeHtml(document.period || "View Certificate")
+                                    document.buttonLabel
+                                      ? escapeHtml(document.buttonLabel)
+                                      : item.documents.length === 1
+                                        ? "View Supporting Certificate"
+                                        : escapeHtml(document.period || "View Certificate")
                                   }
                                 </button>
                               `
