@@ -1,5 +1,27 @@
 [
   {
+    "name": "Cricket AI Assistant",
+    "category": "GenAI",
+    "description": "A local-first cricket intelligence assistant combining NL2SQL over Cricsheet match and ball-by-ball datasets with format-aware hybrid RAG over ingested cricket documents. LangGraph routes statistical and knowledge questions, with Quick and Deep modes, read-only SQLGlot-validated DuckDB execution, and dense-plus-keyword retrieval using Qdrant and SQLite FTS5.",
+    "stack": [
+      "LangGraph",
+      "Qwen3.5",
+      "Nomic Embeddings",
+      "Ollama",
+      "FastAPI",
+      "Streamlit",
+      "Qdrant",
+      "DuckDB",
+      "SQLite FTS5",
+      "SQLGlot",
+      "Docling",
+      "Cricsheet"
+    ],
+    "metric": "Local-first · Hybrid NL2SQL + RAG",
+    "image": "assets/images/projects/project-cricket-ai.svg",
+    "github": "https://github.com/AashikBobade/cricket-ai-assistant"
+  },
+  {
     "name": "Multilingual Sentiment Analysis with Gemma",
     "category": "GenAI",
     "description": "Fine-tuned Gemma-3-1B-IT using QLoRA/LoRA for multilingual sentiment analysis across 13 Indian languages.",
@@ -27,7 +49,7 @@
       "Scikit-learn",
       "XGBoost"
     ],
-    "metric": "R\u00b2: 0.94871 \u00b7 Rank 30/714",
+    "metric": "R²: 0.94871 · Rank 30/714",
     "image": "assets/images/projects/project-taxi.svg",
     "github": "https://github.com/AashikBobade/Taxi-Fare-Guru-ML-Project",
     "demo": "#"
